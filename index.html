@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remuneração SEFAZ-CE</title>
+<meta name="claude:search" content="Simulador de remuneração mensal do Auditor-Fiscal da Fazenda Estadual, da Secretaria da Fazenda. A pessoa escolhe classe, referência, titulação, localização, cargo de gestão e ano, e vê bruto, descontos, líquido, 13º e férias. Visual verde e amarelo com modo dia e noite, cards e gráficos; inclui aba de margem consignável.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef2ec,#0b120e);--card:light-dark(#ffffff,#141e18);--line:light-dark(#e2e8e0,#223028);
+ --ink:light-dark(#13241a,#e9f1eb);--mute:light-dark(#5d6d62,#93a598);--faint:light-dark(#8b998f,#66786c);
+ --green:light-dark(#0b7a3b,#3ddc84);--greenSoft:light-dark(#e3f3e8,#173325);--yellow:#ffd23f;--orange:light-dark(#e2700f,#ff9f0a);
+ --red:light-dark(#c4302b,#ff6b5e);--band:light-dark(#0e3b24,#0a2318);--bandInk:#ffffff;--bandMute:#a9c9b4;
+ --chip:light-dark(#f3f6f2,#1b2720);--shadow:light-dark(0 1px 2px rgba(14,59,36,.06),0 1px 2px rgba(0,0,0,.4));
+ --s1:light-dark(#0b7a3b,#3ddc84);--s2:#f2b705;--s3:light-dark(#e2700f,#ff9f0a);--s4:light-dark(#1f5d99,#4ea8de);--s5:light-dark(#9aa59e,#5e6e64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-mode=light]{color-scheme:light!important}body[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Outfit,Inter,sans-serif}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+/* topo */
+header{background:var(--band);color:var(--bandInk);padding:12px max(24px,3vw) 0}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1320px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{flex:none}
+.logo h1{font-size:25px;margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.logo h1 em{font-style:normal;color:var(--yellow);white-space:nowrap}
+@media(max-width:640px){.logo h1{font-size:22px}.logo h1 .sep{display:none}.logo h1 em{display:block}}
+.logo small{display:block;color:var(--bandMute);font:500 13px Inter,sans-serif;margin-top:2px}
+nav{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+nav a{color:var(--bandMute);text-decoration:none;padding:6px 12px;border-radius:8px;font-weight:500}
+nav a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);padding:3px;border-radius:10px;gap:2px}
+.seg button{border:0;background:none;color:var(--bandMute);padding:6px 12px;border-radius:7px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--yellow);color:#0e3b24}
+.mode{border:0;background:rgba(255,255,255,.08);color:#fff;width:38px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.pill{background:var(--yellow);color:#0e3b24;font:600 12px Inter;padding:4px 10px;border-radius:99px;display:none}
+.prev .pill{display:inline-block}
+
+/* hero */
+.hero{max-width:1320px;margin:auto;padding:10px 0 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:28px;align-items:end}
+.big small{color:var(--bandMute);font-weight:500}
+.big .num{font-size:clamp(38px,4.6vw,56px);line-height:1.05;display:block;margin:4px 0 2px;letter-spacing:-.02em}
+.big span{color:var(--bandMute);font-size:13px}
+.big .num{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.stat small{color:var(--bandMute);font-size:12px}
+.stat .num{display:block;font-size:20px}
+.flow{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1)}
+.flow i{display:block;height:100%;transition:width .4s}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:var(--bandMute);font-size:12px}
+.keys b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.note{color:var(--yellow);font-size:12.5px;margin-top:6px;display:none}
+.prev .note{display:block}
+
+/* corpo */
+main{max-width:1320px;margin:auto;padding:16px max(24px,3vw) 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.f{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px;margin:6px 0}
+.f>label,.f>span{color:var(--mute);font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:4px}
+.opts button{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:5px 0;min-width:34px;flex:1;cursor:pointer;font-weight:600;font-size:13px}
+#lc button{flex:1 1 calc(25% - 4px)}
+.opts.multi button{flex:0 1 auto;padding:5px 10px}
+.dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 0 118px}
+.sumv{float:right;color:var(--mute);font-weight:500}
+#desc .dv,#mais .dv{margin-left:0}
+#desc .dv select{padding:5px 6px;font-size:13px}
+.dv input.auto{color:#0b7a3b;font-style:italic}
+.dv label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mute)}
+@media(max-width:640px){.dv{margin-left:0}}
+.opts button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#08130d)}
+select,input[type=number]{width:100%;background:#fff;color:#13241a;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:4px}
+.sub{font-size:12px;color:var(--faint);margin:12px 0 2px;font-weight:600}
+details summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13px;margin-top:10px}
+
+.ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0;align-items:baseline}
+.ln span:first-child{color:var(--mute)}
+.ln .num{font-weight:500}
+.ln.t{border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.ln.t span:first-child{color:var(--ink);font-weight:600}
+.ln.t .num{font-weight:600}
+.ln.d .num{color:var(--red)}
+.ln.z{display:none}
+.ln.fin{background:var(--greenSoft);margin:6px -10px 0;padding:9px 10px;border-radius:10px}
+.ln.fin span:first-child{color:var(--ink);font-weight:600}.ln.fin .num{color:var(--green);font-size:17px}
+.warn{color:var(--orange);font-size:12.5px;margin-top:8px}
+
+.cmp{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.cmp>*{flex:1 1 150px}.cmp>h3{flex:0 0 130px}
+.cmp h3{margin:0;font:600 14px Outfit,sans-serif;color:var(--ink)}
+.cmp h3 small{display:block;font:500 11.5px Inter,sans-serif;color:var(--faint)}
+.cmp div small{display:block;color:var(--mute);font-size:12px}
+.cmp .num{font-size:15px;font-weight:600}
+.cmp .of{color:var(--faint);font-size:12px;display:block}
+.cmp b.up{color:var(--green)}.cmp b.cost{color:var(--orange)}
+.cmp b{font-size:12px;font-weight:600}
+@media(max-width:640px){.cmp>*{flex-basis:40%}.cmp>h3{flex-basis:100%}}
+.duo.one{grid-template-columns:1fr}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.tile{background:var(--chip);border-radius:12px;padding:10px 12px}
+.tile small{color:var(--mute);font-size:12px;display:block}
+.tile .num{font-size:22px;color:var(--green);display:block}
+.tile em{font-style:normal;color:var(--faint);font-size:11.5px}
+.year{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.year .num{font-size:22px;color:var(--green)}
+.foot{color:var(--faint);font-size:12px;margin-top:14px;max-width:1320px}
+.credit{margin-top:10px;font-size:12px;color:var(--mute)}
+.credit b{font-family:Outfit,sans-serif;font-weight:600;color:var(--green)}
+
+/* margem */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ring{display:grid;place-items:center;text-align:center}
+.ring svg{width:150px;height:150px}
+.ring .num{font-size:24px;color:var(--green)}
+.ring small{color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>:last-child{grid-column:1/-1}.g2>:last-child{grid-column:auto}.hero{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.f{grid-template-columns:96px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.flow i{transition:none}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="bar">
+  <div class="logo">
+   <svg width="44" height="44" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ffd23f"/><circle cx="17" cy="17" r="7" fill="#0e3b24"/><path d="M17 4v4M17 26v4M4 17h4M26 17h4M7.8 7.8l2.8 2.8M23.4 23.4l2.8 2.8M7.8 26.2l2.8-2.8M23.4 10.6l2.8-2.8" stroke="#0e3b24" stroke-width="2.2" stroke-linecap="round"/></svg>
+   <div><h1>Simulador de Remuneração<span class="sep"> · </span><em>SEFAZ Ceará</em></h1><small>Auditor-Fiscal da Fazenda Estadual · simule seu salário líquido, 13º e férias</small></div>
+  </div>
+  <nav><a href="#simulador" id="tabSim">Simulador</a><a href="#ferias" id="tabFer">13º e férias</a><a href="#margem" id="tabMar">Margem</a></nav>
+  <span class="pill">Previsão</span>
+  <div class="seg" id="ano" role="group" aria-label="Ano"><button data-v="2026">2026</button><button data-v="2027">2027</button></div>
+  <button class="mode" id="mode" aria-label="Alternar dia e noite"></button>
+ </div>
+ <div class="hero">
+  <div class="big"><small id="heroLab">Líquido mensal</small><span class="num" id="hLiq">–</span><span id="hSub"></span></div>
+  <div>
+   <div class="stats">
+    <div class="stat"><small>Bruto</small><span class="num" id="hBru">–</span></div>
+    <div class="stat"><small>Imposto de renda</small><span class="num" id="hIr">–</span></div>
+    <div class="stat"><small>Abate-teto</small><span class="num" id="hAbt">–</span></div>
+    <div class="stat"><small>13º líquido</small><span class="num" id="h13">–</span></div>
+   </div>
+   <div class="flow" id="flow"></div>
+   <div class="keys" id="keys"></div>
+   <div class="note">2027 é previsão: reajuste de 5,20% (IPCA), teto de R$ 46.366,19 (100% do STF), UFIRCE +5,2%, IMFC padrão de 375 UFIRCEs, ISSEC/FASSEC +5,2% e teto do INSS de R$ 8.848,47 (INPC previsto de 4,4%). IR com a tabela de 2026.</div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section id="vSim" class="grid g2">
+  <div class="cmp" id="cmpSim" hidden></div>
+  <div class="card">
+   <h2>Seu cargo</h2>
+   <div class="f"><span>Classe</span><div class="opts" id="cl" data-k="cl"></div></div>
+   <div class="f"><span>Referência</span><div class="opts" id="rf" data-k="rf"></div></div>
+   <div class="f"><span>Titulação</span><div class="opts" id="tt" data-k="tt"></div></div>
+   <div class="f"><span>Localização</span><div class="opts" id="lc" data-k="lc"></div></div>
+   <div class="f"><label for="ch">Cargo de gestão</label><select id="ch"></select></div>
+   <div class="f" id="opRow"><span>Lei 18.919</span><div class="opts" id="op" data-k="op"></div></div>
+   <div class="f"><span>CE PREVCOM</span><div class="opts" id="pv" data-k="pv"></div></div>
+   <div class="f" id="pvpRow" hidden><label for="pvp">Alíquota (%)</label><input type="number" id="pvp" step="0.5" min="0" max="30"></div>
+   <div class="f"><span title="Dedução de R$ 189,59 por dependente na base do IR (mensal, 13º e férias)">Dependentes IR</span><div class="opts" id="di" data-k="di"></div></div>
+   <div class="f"><label for="uf">IMFC</label><select id="uf"></select></div>
+   <details id="desc"><summary>Descontos em folha <span class="num sumv" id="dTot"></span></summary>
+    <div class="opts multi" id="dk" style="margin-top:8px"></div>
+    <div id="issecBox" hidden>
+     <div class="f"><label for="ia">Sua idade</label><select id="ia"></select></div>
+     <div class="f"><span>Dependentes</span><div class="opts" id="nd"></div></div>
+     <div class="dv" id="depAges"></div>
+    </div>
+    <div class="dv" id="dvals"></div>
+   </details>
+   <details id="mais"><summary>Outras verbas indenizatórias <span class="num sumv" id="vTot"></span></summary>
+    <div class="opts multi" id="vk" style="margin-top:8px"></div>
+    <div class="dv" id="vvals"></div>
+   </details>
+  </div>
+
+  <div class="card">
+   <h2>Do bruto ao líquido</h2>
+   <div id="ext"></div>
+   <div class="warn" id="warn" hidden>O adicional da Lei 18.919 não entra: mesmo com a representação, a remuneração ficou abaixo do teto.</div>
+  </div>
+
+ </section>
+
+ <section id="vFer" class="grid" hidden>
+  <div class="cmp" id="cmpFer" hidden></div>
+  <div class="card">
+   <h2 id="t13">13º salário</h2>
+   <div class="duo">
+    <div class="tile"><small>1ª parcela</small><span class="num" id="p1">–</span><em>junho · sem descontos</em></div>
+    <div class="tile"><small>2ª parcela</small><span class="num" id="p2">–</span><em>dezembro · prev. e IR</em></div>
+   </div>
+   <div id="ext13"></div>
+  </div>
+  <div class="card">
+   <h2 id="tF">1/3 de férias</h2>
+   <div class="duo one"><div class="tile"><small>Líquido das férias</small><span class="num" id="fLiq">–</span><em>pago junto com o mês das férias</em></div></div>
+   <div id="extF"></div>
+  </div>
+  <div class="card">
+   <h2 id="tA">Resumo do ano</h2>
+   <div id="extA"></div>
+   <div class="year"><span>Líquido no ano<br><small style="color:var(--faint)">12 meses + 13º + férias</small></span><span class="num" id="anoLiq">–</span></div>
+  </div>
+ </section>
+
+ <section id="vMar" class="grid" hidden>
+  <div class="cmp" id="cmpMar" hidden></div>
+  <div class="card">
+   <h2>Seus consignados</h2>
+   <div class="f"><label for="em">Empréstimos</label><input type="number" id="em" step="0.01" min="0"></div>
+   <div class="f"><label for="ca">Cartão benefício</label><input type="number" id="ca" step="0.01" min="0"></div>
+   <div id="extM" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+   <h2>Margem livre</h2>
+   <div class="rings" id="rings"></div>
+  </div>
+  <div class="card">
+   <h2>Base da margem</h2>
+   <div id="extB"></div>
+   <p class="foot" style="margin-top:10px">Base = remuneração até o teto − previdência − PREVCOM − IR − descontos na folha.</p>
+  </div>
+ </section>
+ <p class="foot">Vencimentos pela Lei 17.393/2022 com a VPNI da Lei 17.998/2022 incorporada e as revisões de 2022 a 2026 (1A conferido no contracheque); representação pela tabela SEPLAG de 2017 com as revisões de 2024 a 2026; PDF, risco, teto, IR (com R$ 189,59 por dependente) e INSS de 2026. Adicional da Lei 18.919: indenizatório, sem IR e previdência, fora do 13º e das férias. Seus valores ficam salvos só neste navegador.</p>
+ <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · Última atualização: 16/12/2026</p>
+</main>
+
+<script>
+{
+// Vencimentos 2026, conferidos nos contracheques de 09/2023 a 2026 (1A):
+//   2024 = Anexo Único da Lei 17.393 x 1,1074 (Lei 17.871) x 1,058 (Lei 18.356) x 1,0562 (Lei 18.702), arredondando a cada ano;
+//   + VPNI da Lei 17.998/2022 (ex-Adicional de Desempenho Fazendário, R$ 3.964,52 em 07/2024), absorvida no vencimento;
+//   x 1,0583 (Lei 19.183) x 1,05 (Lei 19.660). 1A = 18.453,90, igual ao contracheque.
+// PDF (rubrica 307) = valor do contracheque de 2026; risco = 14% do vencimento 1A (rubrica 111).
+// Representação (Lei 18.919): tabela SEPLAG de 2017 x 1,0562 (2024) x 1,0583 (2025) x 1,05 (2026), arredondando a cada ano (DAS-1 = 2.249,56).
+// IR: dedução de R$ 189,59 por dependente (Lei 15.270/2025 não muda a dedução).
+const D={venc:[18453.90,18792.72,19148.46,19746.12,20149.52,20573.12,21017.89,21484.97,22269.52,22799.14,23355.17,23939.07,24552.16,25582.08,26276.33,27007.32,27773.84,28578.62,29254.69,29957.76],
+ pdf:16404.87,risco:2583.55,adf:0,teto:{2026:41845.486475,2027:46366.19},inss:{2026:8475.55,2027:8848.47},
+ irLim:[2428.8,2826.65,3751.05,4664.68],irDep:189.59,irRate:[0,.075,.15,.225,.275],
+ chefia:[["SS-1 (Secretário)",21791.01,10895.50],["SS-2 (Secretário Executivo)",16343.24,8171.62],["DNS-2 (Coordenador, Pres. CONAT)",4591.08,4131.97],["DAS-2 (Vice-Pres. CONAT)",1687.21,1518.49],["DNS-3 (Orientador de Célula)",3213.78,2892.40],["DAS-1 (Supervisor de Núcleo)",2249.56,2024.60],["DAS-3 (Adm. de Posto Fiscal)",1265.34,1138.81]],
+ ufirce:{2026:6.29872,2027:6.62625},ufPad:{2026:750,2027:375},reaj2027:.052};
+const DESC=[['sintaf','SINTAF'],['issec','ISSEC/FASSEC'],['uffec','UFFEC'],['auditece','AUDITECE'],['out','Outros']];
+// SINTAF: 1% da remuneração sujeita ao teto (é o que a folha desconta: 291,58 em 09/2023; o Estatuto, art. 102, fala em 0,75%);
+// AUDITECE: valor fixo corrigido pela revisão geral (154,91 em 2023 -> 181,82 em 2026);
+// UFFEC: 0,7% do vencimento base, mínimo R$ 75,00 (Estatuto Social Reformado). null = automático
+// ISSEC/FASSEC 2026 (vigência 12/01/2026): linhas = faixa de idade, colunas = faixa de remuneração do titular.
+// Cada beneficiário (titular e dependentes) paga pela própria idade. 2027 = +5,2% (previsão IPCA).
+const ISS={lim:[1309.61,2619.24,3928.85,5238.48,6548.09,7857.72,10476.95,13096.19],
+ ages:['0 a 18','19 a 23','24 a 28','29 a 33','34 a 38','39 a 43','44 a 48','49 a 53','54 a 58','59 ou mais'],
+ v:[[19.99,27.99,39.99,54.99,65.98,77.98,79.98,91.97,95.97],[23.00,30.80,43.99,59.98,75.98,83.98,91.97,99.97,129.96],[25.00,33.86,48.39,75.98,89.97,97.97,105.77,113.97,139.96],[27.00,37.26,53.23,87.97,99.97,109.97,121.64,129.96,153.96],[29.99,43.99,61.21,99.97,119.97,129.96,145.96,159.95,179.95],[33.00,48.99,70.39,113.97,127.96,149.96,175.15,199.94,219.94],[35.99,53.98,80.94,129.96,139.96,179.95,210.18,239.93,249.93],[39.99,61.98,93.10,157.96,159.95,213.94,252.22,279.92,299.91],[45.99,75.98,107.06,175.95,199.94,239.93,302.67,339.90,359.90],[49.99,85.98,123.11,189.95,250.25,299.91,363.20,419.88,449.87]]};
+const issecV=(r,s)=>{const f=r.y===2027?1+D.reaj2027:1;let c=ISS.lim.findIndex(l=>r.suj<=l*f);if(c<0)c=8;
+ return[+s.ia,...(s.dep||[])].reduce((a,i)=>a+ISS.v[i][c],0)*f};
+const PCT={sintaf:{p:.01,b:'suj'},auditece:{fix:181.82},uffec:{p:.007,b:'venc',min:75}};
+const AUTO=k=>!!PCT[k]||k==='issec';
+const dval=(k,v,r,s)=>v!=null||!AUTO(k)?(+v||0):k==='issec'?issecV(r,s):PCT[k].fix?PCT[k].fix*(r.y===2027?1+D.reaj2027:1):Math.max(PCT[k].min||0,PCT[k].p*r[PCT[k].b]);
+const VERB=[['as','Auxílio-saúde'],['ac','Ajuda de custo pós'],['re','REFIS'],['ou','Outras']];
+const DEF={ano:2026,cl:1,rf:'A',tt:0,lc:0,ch:-1,op:'Sim',pv:'Não',uf:'pad',vi:{},dk:{},em:0,ca:0,pvp:8.5,ia:3,dep:[],di:0,mode:''};
+const KEY='remun-sefaz-ce-v1';
+let S={...DEF};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!S.dk||typeof S.dk!=='object')S.dk={};
+if(!Array.isArray(S.dep))S.dep=[];
+if(!S.vi||typeof S.vi!=='object')S.vi={};
+for(const[k]of VERB)if(+S[k]>0&&!(k in S.vi))S.vi[k]=+S[k];
+for(const[k]of VERB)delete S[k];
+if(!['pad','750','375'].includes(String(S.uf)))S.uf='pad';
+if(![0,.04,.08,.18,.2,.25,.3].includes(+S.lc))S.lc=0;
+if(S.co>0&&!Object.keys(S.dk).length)S.dk={out:S.co};delete S.co;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+(Math.abs(v)<.005?0:v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
+const ir=b=>{const L=D.irLim,R=D.irRate;let t=Math.max(0,Math.min(b,L[0]))*R[0];for(let i=1;i<4;i++)t+=Math.max(0,Math.min(b,L[i])-L[i-1])*R[i];return t+Math.max(0,b-L[3])*R[4]};
+
+const groups={cl:[[1,'1'],[2,'2'],[3,'3'],[4,'4']],rf:'ABCDE'.split('').map(x=>[x,x]),
+ tt:[[0,'Sem'],[.15,'Esp.'],[.30,'Mest.'],[.45,'Dout.']],lc:[[0,'0%'],[.04,'4%'],[.08,'8%'],[.18,'18%'],[.20,'20%'],[.25,'25%'],[.30,'30%']],
+ op:[['Sim','Optei'],['Não','Não optei']],pv:[['Sim','Adere'],['Não','Não adere']],di:[0,1,2,3,4,5].map(n=>[n,String(n)])};
+// Gratificação de localização: Decreto 35.731/2023 (vigência 01/08/2023), base = vencimento 1A
+const LOT={.04:'Aquiraz, Caucaia, Horizonte, Maracanaú',.08:'Quixadá, Russas, Itapipoca, Sobral, Iguatu, Juazeiro do Norte, Crato (núcleos e células)',
+ .18:'Aracati (núcleo), P.F. do Pecém, Campos Sales, Crato, Pirapora',.20:'Crateús, Tauá, Brejo Santo, P.F. Jati, Quixeré, Ipaumirim, Monte Alegre, Chaval, Parambu',
+ .25:'P.F. do Aracati, P.F. Tianguá',.30:'Núcleo de Fiscalização Itinerante, P.F. Penaforte',0:'Demais lotações'};
+for(const k in groups)$(k).innerHTML=groups[k].map(([v,t])=>`<button type="button" data-v="${v}"${k==='lc'?` title="${LOT[v]}"`:''}>${t}</button>`).join('');
+$('ia').innerHTML=ISS.ages.slice(1).map((a,i)=>`<option value="${i+1}">${a} anos</option>`).join('');
+$('nd').innerHTML=[0,1,2,3,4,5].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
+$('vk').innerHTML=VERB.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join('');
+$('dk').innerHTML=DESC.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join('');
+$('ch').innerHTML='<option value="-1">Nenhum</option>'+D.chefia.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+
+function calc(s){
+ const y=+s.ano,inss=D.inss[y],f=y===2027?1+D.reaj2027:1,teto=D.teto[y],idx=(s.cl-1)*5+'ABCDE'.indexOf(s.rf);
+ const ch=s.ch>=0?D.chefia[s.ch]:null;
+ const venc=D.venc[idx]*f,risco=D.risco*f,adf=D.adf*f,pdf=D.pdf*f,loc=s.lc*D.venc[0]*f,tit=s.tt*venc,rep=ch?ch[1]*f:0;
+ const suj=venc+risco+adf+pdf+loc+tit+rep;
+ const adic=ch&&s.op==='Sim'&&suj>=teto?ch[2]*f:0;
+ const ufq=s.uf==='pad'?D.ufPad[y]:+s.uf,imfc=ufq*D.ufirce[y],outras=Object.values(s.vi||{}).reduce((a,v)=>a+(+v||0),0);
+ const bruto=suj+adic+imfc+outras,trib=Math.min(suj,teto),abate=Math.max(0,suj-teto);
+ const prev=Math.min(trib,inss)*.14,pvc=s.pv==='Sim'?Math.max(0,trib-inss)*(+s.pvp||0)/100:0;
+ const dIR=(+s.di||0)*D.irDep,irBase=trib-prev-pvc-dIR,irm=ir(irBase),co=Object.entries(s.dk||{}).reduce((a,[k,v])=>a+dval(k,v,{suj,venc,y},s),0);
+ const liq=bruto-abate-prev-pvc-irm-co;
+ const p13=Math.min(trib,inss)*.14+pvc,ir13=ir(trib-p13-dIR),liq13=trib-p13-ir13;
+ const ter=trib/3,irF=ir(irBase+ter)-irm,liqF=ter-irF;
+ const base=trib-prev-pvc-irm-co;
+ return{y,teto,venc,risco,adf,pdf,loc,tit,rep,suj,adic,ufq,imfc,outras,bruto,abate,prev,pvc,irm,co,liq,p13,ir13,liq13,ter,irF,liqF,base,ch,
+  p1:trib/2,p2:liq13-trib/2,anoLiq:12*liq+liq13+liqF};
+}
+const ln=(l,v,c='')=>`<div class="ln ${c}${Math.abs(v)<.005&&!/t|fin/.test(c)?' z':''}"><span>${l}</span><span class="num">${/d/.test(c)&&v>.004?'− ':''}${brl(v)}</span></div>`;
+
+function render(){
+ const r=calc(S);
+ document.body.classList.toggle('prev',r.y===2027);
+ for(const k in groups)for(const b of $(k).children)b.setAttribute('aria-pressed',String(b.dataset.v==String(S[k])));
+ for(const b of $('ano').children)b.setAttribute('aria-pressed',String(+b.dataset.v===+S.ano));
+ $('ch').value=S.ch;$('opRow').style.opacity=S.ch<0?.4:1;
+ $('uf').innerHTML=`<option value="pad">Padrão do ano (${D.ufPad[r.y]} UFIRCEs)</option>`+[750,375].map(v=>`<option value="${v}">${v} UFIRCEs</option>`).join('');$('uf').value=S.uf;
+ for(const b of $('dk').children)b.setAttribute('aria-pressed',String(b.dataset.v in S.dk));
+ $('pvpRow').hidden=S.pv!=='Sim';if(document.activeElement!==$('pvp'))$('pvp').value=S.pvp;
+ $('dTot').textContent=r.co>0?'− '+brl(r.co):'';
+ $('issecBox').hidden=!('issec' in S.dk);$('ia').value=S.ia;
+ for(const b of $('nd').children)b.setAttribute('aria-pressed',String(+b.dataset.v===S.dep.length));
+ if(!$('depAges').contains(document.activeElement))$('depAges').innerHTML=S.dep.map((a,i)=>`<label>Dependente ${i+1}<select data-dep="${i}">${ISS.ages.map((t,j)=>`<option value="${j}"${j===a?' selected':''}>${t} anos</option>`).join('')}</select></label>`).join('');
+ const ae=document.activeElement&&document.activeElement.dataset.dk;
+ if(!ae){$('dvals').innerHTML=DESC.filter(([k])=>k in S.dk).map(([k,t])=>`<label>${t}${PCT[k]?(PCT[k].fix?(r.y===2027?' · previsão +5,2%':' · valor fixo'):` · ${(PCT[k].p*100).toLocaleString('pt-BR')}%${PCT[k].b==='venc'?' venc.':''}`):k==='issec'?(r.y===2027?' · previsão +5,2%':' · tabela 2026'):''}<input type="number" step="0.01" min="0" data-dk="${k}" value="${S.dk[k]==null?(AUTO(k)?dval(k,null,r,S).toFixed(2):''):S.dk[k]}" placeholder="0,00"${S.dk[k]==null&&AUTO(k)?' class="auto"':''}></label>`).join('');$('dvals').hidden=!Object.keys(S.dk).length}
+ for(const b of $('vk').children)b.setAttribute('aria-pressed',String(b.dataset.v in S.vi));
+ $('vTot').textContent=r.outras>0?'+ '+brl(r.outras):'';
+ if(!(document.activeElement&&document.activeElement.dataset.vk)){$('vvals').innerHTML=VERB.filter(([k])=>k in S.vi).map(([k,t])=>`<label>${t}<input type="number" step="0.01" min="0" data-vk="${k}" value="${S.vi[k]||''}" placeholder="0,00"></label>`).join('');$('vvals').hidden=!Object.keys(S.vi).length}
+ for(const k of['em','ca'])if(document.activeElement!==$(k))$(k).value=S[k];
+
+ $('heroLab').textContent=r.y===2027?'Líquido mensal · previsão 2027':'Líquido mensal · 2026';
+ $('hLiq').textContent=brl(r.liq);
+ $('hSub').textContent=`${pc(r.liq/r.bruto)} do bruto · antes de empréstimos`;
+ $('hBru').textContent=brl(r.bruto);$('hIr').textContent=brl(r.irm);$('hAbt').textContent=brl(r.abate);$('h13').textContent=brl(r.liq13);
+ const seg=[['Líquido',r.liq,'--s1'],['IR',r.irm,'--s2'],['Abate-teto',r.abate,'--s3'],['Previdência',r.prev+r.pvc,'--s4'],['Descontos em folha',r.co,'--s5']];
+ $('flow').innerHTML=seg.map(([l,v,c])=>`<i style="width:${v/r.bruto*100}%;background:var(${c})" title="${l}"></i>`).join('');
+ $('keys').innerHTML=seg.map(([l,v,c])=>`<span><b style="background:var(${c})"></b>${l} ${pc(v/r.bruto)}</span>`).join('');
+
+ $('ext').innerHTML=[ln('Vencimento',r.venc),ln('Risco de vida',r.risco),ln('Prêmio por Desempenho Fiscal',r.pdf),
+  ln('Gratificação de localização',r.loc),ln('Gratificação de titulação',r.tit),ln('Representação (gestão)',r.rep),
+  ln('Sujeito ao teto',r.suj,'t'),ln('Adicional Lei 18.919',r.adic),ln(`IMFC · ${r.ufq} UFIRCEs`,r.imfc),ln('Outras verbas indenizatórias',r.outras),
+  ln('Bruto total',r.bruto,'t'),ln('Abate-teto',r.abate,'d'),ln('Previdência',r.prev,'d'),ln(`CE PREVCOM · ${(+S.pvp).toLocaleString('pt-BR')}%`,r.pvc,'d'),
+  ln('Imposto de renda',r.irm,'d'),ln('Descontos em folha',r.co,'d'),ln('Líquido mensal',r.liq,'fin')].join('');
+ $('warn').hidden=!(r.ch&&S.op==='Sim'&&r.suj<r.teto);
+
+ $('t13').textContent='13º salário · '+r.y;
+ $('p1').textContent=brl(r.p1);$('p2').textContent=brl(r.p2);
+ $('ext13').innerHTML=[ln('Bruto (até o teto)',r.suj>r.teto?r.teto:r.suj),ln('Previdência',r.p13,'d'),ln('IR exclusivo na fonte',r.ir13,'d'),ln('Líquido total',r.liq13,'t')].join('');
+ $('extF').innerHTML=[ln('1/3 bruto (até o teto)',r.ter),ln('IR somado ao mês',r.irF,'d'),ln('Líquido',r.liqF,'t')].join('');
+ $('anoLiq').textContent=brl(r.anoLiq);
+ $('tF').textContent='1/3 de férias · '+r.y;$('tA').textContent='Resumo do ano · '+r.y;$('fLiq').textContent=brl(r.liqF);
+ $('extA').innerHTML=[ln('12 meses de líquido',12*r.liq),ln('13º líquido',r.liq13),ln('1/3 de férias líquido',r.liqF)].join('');
+
+ const em=+S.em||0,ca=+S.ca||0,m40=r.base*.4,m5=r.base*.05;
+ // comparativo 2027 x 2026
+ const is27=r.y===2027;for(const k of['Sim','Fer','Mar'])$('cmp'+k).hidden=!is27;
+ if(is27){const o=calc({...S,ano:2026}),
+  it=(l,a,b,cost)=>{const d=a-b,pc=b?d/b*100:0;return`<div><small>${l}</small><span class="num">${brl(a)}</span><span class="of">em 2026: ${brl(b)}</span><b class="${(d>=0)!==!!cost?'up':'cost'}">${d>=0?'+':'−'} ${brl(Math.abs(d))} (${d>=0?'+':'−'}${Math.abs(pc).toLocaleString('pt-BR',{maximumFractionDigits:1})}%)</b></div>`},
+  hd='<h3>2027 x 2026<small>previsão · mesmo cargo, regras de cada ano</small></h3>';
+  $('cmpSim').innerHTML=hd+it('Líquido mensal',r.liq,o.liq)+it('Bruto',r.bruto,o.bruto)+it('Vencimento',r.venc,o.venc)+it(`IMFC · ${o.ufq} → ${r.ufq} UFIRCEs`,r.imfc,o.imfc)+it('Imposto de renda',r.irm,o.irm,1);
+  $('cmpFer').innerHTML=hd+it('13º líquido',r.liq13,o.liq13)+it('1/3 de férias líquido',r.liqF,o.liqF)+it('Líquido no ano',r.anoLiq,o.anoLiq);
+  $('cmpMar').innerHTML=hd+it('Base da margem',r.base,o.base)+it('Margem de 40%',m40,o.base*.4)+it('Margem de 5%',m5,o.base*.05)}
+ $('extM').innerHTML=[ln('Líquido mensal',r.liq),ln('Empréstimos',em,'d'),ln('Cartão benefício',ca,'d'),ln('Líquido na conta',r.liq-em-ca,'fin')].join('');
+ $('extB').innerHTML=[ln('Remuneração até o teto',Math.min(r.suj,r.teto)),ln('Previdência',r.prev,'d'),ln(`CE PREVCOM · ${(+S.pvp).toLocaleString('pt-BR')}%`,r.pvc,'d'),ln('Imposto de renda',r.irm,'d'),ln('Descontos em folha',r.co,'d'),ln('Base da margem',r.base,'t')].join('');
+ const ring=(t,tot,used)=>{const p=tot>0?Math.min(1,used/tot):0,C=2*Math.PI*60;
+  return`<div class="ring"><svg viewBox="0 0 150 150" role="img" aria-label="${t}: ${pc(p)} usado"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(${p>.9?'--orange':'--green'})" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" font-family="Outfit" font-size="26" font-weight="600" fill="var(--ink)">${pc(p)}</text><text x="75" y="94" text-anchor="middle" font-size="12" fill="var(--mute)">usado</text></svg>
+  <small>${t}</small><span class="num">${brl(tot-used)}</span><small>livres de ${brl(tot)}</small></div>`};
+ $('rings').innerHTML=ring('40% · empréstimos',m40,em)+ring('5% · cartão',m5,ca);
+ save();
+}
+
+// eventos
+for(const k in groups)$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S[k]=isNaN(+v)?v:+v;render()});
+$('ano').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.ano=+b.dataset.v;render()}});
+$('ch').addEventListener('change',e=>{S.ch=+e.target.value;render()});
+$('uf').addEventListener('change',e=>{S.uf=e.target.value;render()});
+$('dk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;if(k in S.dk)delete S.dk[k];else S.dk[k]=AUTO(k)?null:0;render();if(AUTO(k))return;const i=document.querySelector(`[data-dk="${k}"]`);i&&i.focus()});
+$('pvp').addEventListener('input',e=>{S.pvp=e.target.value===''?0:+e.target.value;render()});
+$('ia').addEventListener('change',e=>{S.ia=+e.target.value;render()});
+$('nd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;S.dep=S.dep.slice(0,n);while(S.dep.length<n)S.dep.push(0);render()});
+$('depAges').addEventListener('change',e=>{const i=e.target.dataset.dep;if(i!=null){S.dep[+i]=+e.target.value;e.target.blur();render()}});
+$('dvals').addEventListener('input',e=>{const k=e.target.dataset.dk;if(k){S.dk[k]=e.target.value===''?(AUTO(k)?null:0):+e.target.value;e.target.classList.remove('auto');render()}});
+$('vk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;if(k in S.vi)delete S.vi[k];else S.vi[k]=0;render();const i=document.querySelector(`[data-vk="${k}"]`);i&&i.focus()});
+$('vvals').addEventListener('input',e=>{const k=e.target.dataset.vk;if(k){S.vi[k]=e.target.value===''?0:+e.target.value;render()}});
+for(const k of['em','ca'])$(k).addEventListener('input',e=>{S[k]=e.target.value===''?0:+e.target.value;render()});
+
+const sun='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>';
+const moon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+const isDark=()=>{if(S.mode)return S.mode==='dark';const cs=getComputedStyle(document.body).colorScheme.trim();return cs==='dark'||(cs!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const applyMode=()=>{const b=document.body;if(S.mode){b.dataset.mode=S.mode;b.style.setProperty('color-scheme',S.mode,'important')}else{delete b.dataset.mode;b.style.removeProperty('color-scheme')}$('mode').innerHTML=isDark()?sun:moon};
+$('mode').addEventListener('click',()=>{S.mode=isDark()?'light':'dark';applyMode();save()});
+
+const route=()=>{const h=location.hash,v=h==='#margem'?'Mar':h==='#ferias'?'Fer':'Sim';
+ for(const k of['Sim','Fer','Mar']){$('v'+k).hidden=k!==v;$('tab'+k).toggleAttribute('aria-current',k===v)}};
+addEventListener('hashchange',route);
+
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.ano)Object.assign(S,d);applyMode();route();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
