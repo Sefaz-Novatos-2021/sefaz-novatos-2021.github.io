@@ -128,6 +128,7 @@ details summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13px
 .year{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
 .year .num{font-size:22px;color:var(--green)}
 .foot{color:var(--faint);font-size:12px;margin-top:14px;max-width:1320px}
+.vers{margin-top:10px;font-size:12px;color:var(--mute);max-width:900px}.vers summary{cursor:pointer}.vers ul{margin:6px 0 0;padding-left:18px}.vers li{margin-bottom:6px}
 .credit{margin-top:10px;font-size:12px;color:var(--mute)}
 .ajuda{margin-top:8px;font-size:13px}.ajuda a{color:var(--green);font-weight:600}
 .credit b{font-family:Outfit,sans-serif;font-weight:600;color:var(--green)}
@@ -259,7 +260,14 @@ details summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13px
   </div>
  </section>
  <p class="foot">Vencimentos pela Lei 17.393/2022 com a VPNI da Lei 17.998/2022 incorporada e as revisões de 2022 a 2026 (1A conferido no contracheque); representação pela tabela SEPLAG de 2017 com as revisões de 2024 a 2026; PDF, risco, teto, IR (com R$ 189,59 por dependente) e INSS de 2026; anos seguintes são projeção com os percentuais informados. Adicional da Lei 18.919: indenizatório, sem IR e previdência, fora do 13º e das férias. Seus valores ficam salvos só neste navegador.</p>
- <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 16/12/2026 às 19:31</span></p>
+ <details class="vers"><summary>Registro de versões</summary>
+  <ul>
+   <li><b>v1.3 · 18/12/2026</b> — Lotações da interiorização atualizadas conforme o Decreto nº 35.731/2023 (DOE de 01/11/2023, vigência 01/08/2023): 4% Aquiraz, Caucaia, Horizonte e Maracanaú; 8% Quixadá, Russas, Itapipoca, Sobral, Iguatu, Juazeiro do Norte, Núcleo do Crato, Núcleo de Aracati e P.F. do Pecém; 18% P.F. Campos Sales, Crato e Pirapora e Núcleos de Crateús, Tauá e Brejo Santo; 20% P.F. Jati, Quixeré, Ipaumirim, Monte Alegre, Chaval, Parambu e do Aracati; 25% P.F. Tianguá; 30% Fiscalização Itinerante e P.F. Penaforte. Antes, vários postos e núcleos apareciam na faixa errada. Passe o mouse (ou toque) no percentual para ver as lotações.</li>
+   <li><b>v1.2 · 16/12/2026</b> — Versão do Diego: anos até 2035 e IPCA opcional.</li>
+   <li><b>v1.1</b> — Primeira versão publicada do simulador de remuneração.</li>
+  </ul>
+ </details>
+ <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 18/12/2026</span></p>
  <p class="ajuda" id="ajuda"><a href="https://docs.google.com/forms/d/e/1FAIpQLSco4M7hChRdE3yp2JgvBRU7qmI0ZxHu25mHjYXCx2PsS5PRRQ/viewform" target="_blank" rel="noopener">Quero ajudar no desenvolvimento</a></p>
 </main>
 
@@ -322,9 +330,11 @@ const groups={cl:[[1,'1'],[2,'2'],[3,'3'],[4,'4']],rf:'ABCDE'.split('').map(x=>[
  tt:[[0,'Sem'],[.15,'Esp.'],[.30,'Mest.'],[.45,'Dout.']],lc:[[0,'0%'],[.04,'4%'],[.08,'8%'],[.18,'18%'],[.20,'20%'],[.25,'25%'],[.30,'30%']],
  op:[['Sim','Optei'],['Não','Não optei']],pv:[['Sim','Adere'],['Não','Não adere']],di:[0,1,2,3,4,5].map(n=>[n,String(n)]),ip:[['Sim','Com IPCA'],['Não','Sem IPCA']]};
 // Gratificação de localização: Decreto 35.731/2023 (vigência 01/08/2023), base = vencimento 1A
-const LOT={.04:'Aquiraz, Caucaia, Horizonte, Maracanaú',.08:'Quixadá, Russas, Itapipoca, Sobral, Iguatu, Juazeiro do Norte, Crato (núcleos e células)',
- .18:'Aracati (núcleo), P.F. do Pecém, Campos Sales, Crato, Pirapora',.20:'Crateús, Tauá, Brejo Santo, P.F. Jati, Quixeré, Ipaumirim, Monte Alegre, Chaval, Parambu',
- .25:'P.F. do Aracati, P.F. Tianguá',.30:'Núcleo de Fiscalização Itinerante, P.F. Penaforte',0:'Demais lotações'};
+const LOT={.04:'Aquiraz, Caucaia, Horizonte, Maracanaú (núcleos e células)',
+ .08:'Quixadá, Russas, Itapipoca, Sobral, Iguatu, Juazeiro do Norte (núcleos e células), Núcleo de Atendimento do Crato, Núcleo de Atendimento em Aracati, P.F. do Pecém',
+ .18:'P.F. Campos Sales, P.F. Crato, P.F. Pirapora, Núcleos de Crateús, Tauá e Brejo Santo',
+ .20:'P.F. Jati, Quixeré, Ipaumirim, Monte Alegre, Chaval, Parambu e do Aracati',
+ .25:'P.F. Tianguá',.30:'Núcleo de Fiscalização Itinerante, P.F. Penaforte',0:'Demais lotações'};
 for(const k in groups)$(k).innerHTML=groups[k].map(([v,t])=>`<button type="button" data-v="${v}"${k==='lc'?` title="${LOT[v]}"`:''}>${t}</button>`).join('');
 $('ia').innerHTML=ISS.ages.slice(1).map((a,i)=>`<option value="${i+1}">${a} anos</option>`).join('');
 $('nd').innerHTML=[0,1,2,3,4,5].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
