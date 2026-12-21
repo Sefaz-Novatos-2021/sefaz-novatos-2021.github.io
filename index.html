@@ -65,7 +65,7 @@ button{cursor:pointer}
 .brand b{display:block;font:600 15px/1.15 var(--display);letter-spacing:-.01em}
 .brand small{display:block;color:var(--muted);line-height:1.3;margin-top:1px}
 .side .brand{display:none}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
  background:color-mix(in srgb,var(--surface) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:var(--r-md);color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 nav .ic{display:grid;place-items:center;width:56px;height:28px;border-radius:999px}
@@ -143,14 +143,25 @@ main{padding:16px var(--pad) 8px}
 .opts.multi button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
 .opts.multi button[aria-pressed=true]::before{content:"✓ "}
 .hint{display:block;margin-top:6px;color:var(--muted);line-height:1.4}
-select,input[type=number]{width:100%;min-height:calc(var(--tap) + 4px);padding:0 14px;border:1px solid var(--edge);border-radius:12px;background-color:var(--surface);color:var(--ink);font-size:16px}
+select,input[type=number],input.nm{width:100%;min-height:calc(var(--tap) + 4px);padding:0 14px;border:1px solid var(--edge);border-radius:12px;background-color:var(--surface);color:var(--ink);font-size:16px}
 select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237B8B80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number],input.nm{text-align:right;font-variant-numeric:tabular-nums}
 input.pct{max-width:120px}
+.rs{position:relative;display:block}.rs::before{content:"R$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.rs input{padding-left:44px}
+.txr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}.txr .opts button{padding:0 10px}
+.pc{position:relative;display:block}.pc::after{content:"%";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.pc input{padding-left:8px;padding-right:30px}
+.pc input::-webkit-inner-spin-button{display:none}#vMar .dv{margin-top:12px}.dv .rs::before{left:10px}.dv .rs input{padding-left:34px;padding-right:10px}.rs input,.pc input{-moz-appearance:textfield;appearance:textfield}.rs input::-webkit-inner-spin-button,.rs input::-webkit-outer-spin-button,.pc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.dv small.mx{display:block;line-height:1.35;font-weight:400;font-size:12px;color:var(--muted)}.cmp.pro{order:0;padding:0;border:0;background:none}.cmp.pro>div{border-top:1px solid var(--line)}.cmp.pro>div:first-child{border-top:0}.cmp.pro>h3.ph{margin:20px 0 0;padding:14px 0 2px;border-top:2px solid var(--line);color:var(--accent-ink);font-size:13px;letter-spacing:.02em;text-transform:uppercase}.cmp.pro>h3.ph:first-child{margin-top:0;padding-top:0;border-top:0}.cmp.pro>h3+div{border-top:0}.cmp.pro>div.tot small{color:var(--ink);font-weight:700}.cmp.pro>div.tot>.num{font-weight:700}.cmp.pro>div.tot{border-top:1px solid var(--line-2,var(--line))}
+.cmp.pro b.up{color:var(--accent-ink)}
+.ph{font:600 13px/1.3 var(--text);color:var(--muted);margin:16px 0 4px}.ln small{color:var(--muted);font-size:13px}
+.opts button.ant:not([aria-pressed=true]){color:var(--accent-ink);font-weight:700}
+#pprem{margin-top:16px}#prem .dv,#pprem .dv{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}#prem .dv input,#pprem .dv input{max-width:none}#prem .dv{margin-top:0}.dv .pc input{padding-left:6px;padding-right:24px}.dv .pc::after{right:9px}#pano{margin-bottom:4px}#vPro .card>.f+.f{margin-top:18px}
+.card.hojeC{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.hojeC small{display:block;color:var(--muted);font-size:12px;font-weight:600}.hojeC b{display:block;font-weight:600;font-size:15px;line-height:1.35}.hojeC a{flex:none;color:var(--accent-ink);font-weight:600;font-size:14px}
+.lnk{margin-top:12px;min-height:var(--tap);padding:0;border:0;background:none;color:var(--accent-ink);font-weight:600;text-decoration:underline;cursor:pointer}
+.dv.emp{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .stfw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.stfw input{width:120px;flex:none}.stfw small{color:var(--yellow-ink);white-space:nowrap}
-#prem{margin:0 -6px;padding:14px;border:1px dashed var(--yellow-line);border-radius:var(--r-md);background:var(--yellow-soft)}
-#prem>h3{color:var(--yellow-ink)}
-#prem .f>label,#prem .f>span{color:var(--ink)}
+#prem,#pprem{margin:0 -6px;padding:14px;border:1px dashed var(--yellow-line);border-radius:var(--r-md);background:var(--yellow-soft)}
+#prem>h3,#pprem>h3{color:var(--yellow-ink)}
+#prem .f>label,#prem .f>span,#pprem .f>label,#pprem .f>span{color:var(--ink)}
 #prem+.grp{border-top:0;padding-top:0}
 .note{margin-top:12px;color:var(--yellow-ink);font-size:13px}
 
@@ -281,7 +292,7 @@ details[open]{padding-bottom:16px}
 @media(min-width:1320px){.cmp{grid-template-columns:230px repeat(auto-fit,minmax(150px,1fr));align-items:center}.cmp>h2{grid-column:auto}}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){:root{--tap:38px}}
 /* teclado aberto no celular: menu e barra saem da frente do campo */
-@media(max-width:1023px) and (pointer:coarse){body:has(input[type=number]:focus) nav,body:has(input[type=number]:focus) .fixo{display:none}}
+@media(max-width:1023px) and (pointer:coarse){body.kb nav,body.kb .fixo{display:none}}
 @media(prefers-reduced-motion:reduce){summary::before,.mx i b,.kpi .go{transition:none}.fixo{animation:none}}
 </style>
 </head>
@@ -295,18 +306,20 @@ details[open]{padding-bottom:16px}
   <nav aria-label="Telas">
    <a href="#simulador" id="tabSim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>Simulador</a>
    <a href="#ferias" id="tabFer"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>13º e férias</a>
-   <a href="#margem" id="tabMar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6M9.2 9.2h.01M14.8 14.8h.01"/></svg></span>Margem</a>
+   <a href="#margem" id="tabMar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6M9.2 9.2h.01M14.8 14.8h.01"/></svg></span>Consignado</a>
+   <a href="#progressao" id="tabPro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Progressão</a>
   </nav>
   <div class="side-foot">
    <p class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus valores ficam salvos só neste navegador.</p>
    <details class="vers"><summary>Registro de versões</summary>
    <ul>
-    <li><b>v1.3 · 18/12/2026</b> Lotações da interiorização conforme o Decreto nº 35.731/2023 (DOE de 01/11/2023, vigência 01/08/2023): vários postos e núcleos estavam na faixa errada. Passe o mouse no percentual para ver as lotações de cada faixa. Visual novo.</li>
+    <li><b>v1.4 · 21/12/2026</b> Nova aba Progressão, simulador de empréstimo consignado, ajuste nos nomes dos cargos de gestão e melhorias de design.</li>
+    <li><b>v1.3 · 18/12/2026</b> Lotações da interiorização corrigidas (Decreto nº 35.731/2023) e novo visual.</li>
     <li><b>v1.2 · 16/12/2026</b> Anos até 2035 e IPCA opcional.</li>
     <li><b>v1.1</b> Primeira versão publicada.</li>
    </ul>
   </details>
-   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 18/12/2026</span></p>
+   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 21/12/2026</span></p>
    <p class="ajuda" id="ajuda"><a href="https://docs.google.com/forms/d/e/1FAIpQLSco4M7hChRdE3yp2JgvBRU7qmI0ZxHu25mHjYXCx2PsS5PRRQ/viewform" target="_blank" rel="noopener">Quero ajudar no desenvolvimento</a></p>
   </div>
  </aside>
@@ -348,9 +361,7 @@ details[open]{padding-bottom:16px}
      <div class="grp" id="prem" hidden>
       <h3>Previsão</h3>
       <div class="f"><span id="lIp">Reajuste salarial</span><div class="opts" id="ip" data-k="ip" role="group" aria-labelledby="lIp"></div></div>
-      <div class="f"><label for="rj">IPCA (% ao ano)</label><input type="number" class="pct" id="rj" step="0.1" min="0" max="50" inputmode="decimal"></div>
-      <div class="f"><label for="ri">INSS (% ao ano)</label><input type="number" class="pct" id="ri" step="0.1" min="0" max="50" inputmode="decimal"></div>
-      <div class="f" id="stfRow" hidden><label for="stf">Reajuste STF</label><div class="stfw"><input type="number" id="stf" step="0.1" min="0" max="50" inputmode="decimal"><small id="stfT"></small></div></div>
+      <div class="f"><div class="dv"><label>IPCA<span class="pc"><input type="text" class="nm" id="rj" inputmode="decimal" autocomplete="off"></span></label><label>INSS<span class="pc"><input type="text" class="nm" id="ri" inputmode="decimal" autocomplete="off"></span></label><label id="stfRow">STF<span class="pc"><input type="text" class="nm" id="stf" inputmode="decimal" autocomplete="off"></span></label></div><small class="hint" id="stfT"></small></div>
       <p class="note" id="note"></p>
      </div>
      <div class="grp">
@@ -424,8 +435,8 @@ details[open]{padding-bottom:16px}
     <div class="cmp" id="cmpMar" hidden></div>
     <div class="card">
      <h2>Seus consignados</h2>
-     <div class="f"><label for="em">Empréstimos</label><input type="number" id="em" step="0.01" min="0" inputmode="decimal"></div>
-     <div class="f"><label for="ca">Cartão benefício</label><input type="number" id="ca" step="0.01" min="0" inputmode="decimal"></div>
+     <p class="hint">Informe o valor da parcela que você paga por mês, como aparece no contracheque. Se tiver mais de um empréstimo, some as parcelas.</p>
+     <div class="dv"><label>Empréstimos<span class="rs"><input type="text" class="nm" id="em" inputmode="decimal" autocomplete="off" placeholder="0,00"></span><small class="mx" id="mxE"></small></label><label>Cartão benefício<span class="rs"><input type="text" class="nm" id="ca" inputmode="decimal" autocomplete="off" placeholder="0,00"></span><small class="mx" id="mxC"></small></label></div>
      <div id="extM"></div>
     </div>
     <div class="card">
@@ -436,6 +447,38 @@ details[open]{padding-bottom:16px}
      <h2>Base da margem</h2>
      <div id="extB"></div>
      <p class="foot">Base = remuneração até o teto − previdência − PREVCOM − IR − descontos na folha.</p>
+    </div>
+    <div class="card">
+     <h2>Simular empréstimo</h2>
+     <div class="f"><span id="lEb">Calcular a partir de</span><div class="opts" id="eb" role="group" aria-labelledby="lEb"></div></div>
+     <div class="f"><div class="dv emp" style="margin-top:0"><label><span id="lEv">Valor da parcela</span><span class="rs"><input type="text" class="nm" id="ev" inputmode="decimal" autocomplete="off"></span></label><label>Número de parcelas<input type="number" id="ep" step="1" min="1" max="120" inputmode="numeric"></label></div><small class="hint">Até 120 parcelas para servidor do Estado.</small></div>
+     <div class="f"><label for="ex" id="lEt">Taxa de juros</label><div class="txr"><div class="opts" id="et" role="group" aria-labelledby="lEt"></div><span class="pc"><input type="text" class="nm" id="ex" inputmode="decimal" autocomplete="off"></span></div><small class="hint" id="exEq"></small></div>
+     <div id="extE"></div>
+     <p class="foot">Parcelas fixas (tabela Price). Inclui o IOF, que o banco desconta do valor ou soma ao empréstimo: 0,38% sobre o total mais 0,0082% ao dia sobre cada parcela, até 365 dias (Decreto 6.306/2007, art. 7º). Conta 30 dias entre as parcelas, com a primeira em 30 dias. Não inclui seguro prestamista, que é opcional. Tarifa de cadastro não é permitida no consignado. O valor do banco pode variar um pouco pela data do 1º desconto.</p>
+    </div>
+   </section>
+
+   <section id="vPro" class="grid" hidden>
+    <div class="card hojeC"><div><small>Hoje</small><b id="pHoje"></b></div><a href="#simulador">Alterar</a></div>
+    <div class="card">
+     <h2>Depois da progressão</h2>
+     <p class="hint">Começa igual ao Simulador. O que você mudar aqui não altera o Simulador.</p>
+     <div class="f"><label for="pano">Ano</label><select id="pano"></select></div>
+     <div id="pprem" hidden>
+      <h3>Previsão</h3>
+      <div class="f"><span id="lPip">Reajuste salarial</span><div class="opts" id="pip" role="group" aria-labelledby="lPip"></div></div>
+      <div class="f"><div class="dv"><label>IPCA<span class="pc"><input type="text" class="nm" id="prj" inputmode="decimal" autocomplete="off"></span></label><label>INSS<span class="pc"><input type="text" class="nm" id="pri" inputmode="decimal" autocomplete="off"></span></label><label>STF<span class="pc"><input type="text" class="nm" id="pstf" inputmode="decimal" autocomplete="off"></span></label></div><small class="hint" id="pstfT"></small></div>
+     </div>
+     <div class="f"><span id="lPcl">Classe</span><div class="opts" id="pcl" role="group" aria-labelledby="lPcl"></div></div>
+     <div class="f"><span id="lPrf">Referência</span><div class="opts" id="prf" role="group" aria-labelledby="lPrf"></div></div>
+     <div class="f"><span id="lPtt">Titulação</span><div class="opts" id="ptt" role="group" aria-labelledby="lPtt"></div></div>
+     <button type="button" class="lnk" id="pReset" hidden>Voltar ao padrão</button>
+    </div>
+    <div class="card">
+     <h2 id="pTit">Hoje x depois</h2>
+     <div class="cmp pro" id="pCmp"></div>
+     <div id="pDiv"></div>
+     <p class="foot">Mesmos dados do Simulador (localização, cargo de gestão, descontos, outras verbas, PREVCOM, dependentes, IPCA e reajustes). SINTAF, ISSEC, IR, previdência e teto são recalculados para a nova situação. Descontos digitados à mão ficam iguais.</p>
     </div>
    </section>
 
@@ -459,7 +502,7 @@ details[open]{padding-bottom:16px}
 const D={venc:[18453.90,18792.72,19148.46,19746.12,20149.52,20573.12,21017.89,21484.97,22269.52,22799.14,23355.17,23939.07,24552.16,25582.08,26276.33,27007.32,27773.84,28578.62,29254.69,29957.76],
  pdf:16404.87,risco:2583.55,adf:0,teto2026:41845.486475,stf:46366.19,inss2026:8475.55,
  irLim:[2428.8,2826.65,3751.05,4664.68],irDep:189.59,irRate:[0,.075,.15,.225,.275],
- chefia:[["SS-1 (Secretário)",21791.01,10895.50],["SS-2 (Secretário Executivo)",16343.24,8171.62],["DNS-2 (Coordenador, Pres. CONAT)",4591.08,4131.97],["DAS-2 (Vice-Pres. CONAT)",1687.21,1518.49],["DNS-3 (Orientador de Célula)",3213.78,2892.40],["DAS-1 (Supervisor de Núcleo)",2249.56,2024.60],["DAS-3 (Adm. de Posto Fiscal)",1265.34,1138.81]],
+ chefia:[["SS-1 (Secretário)",21791.01,10895.50],["SS-2 (Secretário Executivo)",16343.24,8171.62],["DNS-2 (Coordenador, Pres. CONAT)",4591.08,4131.97],["DAS-2 (Vice-Pres. CONAT)",1687.21,1518.49],["DNS-3 (Orientador de Célula, Sec.-Geral CONAT)",3213.78,2892.40],["DAS-1 (Supervisor de Núcleo, Assessor Téc.)",2249.56,2024.60],["DAS-3 (Adm. de Posto Fiscal, Auxiliar Téc.)",1265.34,1138.81]],
  ufirce2026:6.29872,anos:[2026,2027,2028,2029,2030,2031,2032,2033,2034,2035]};
 // Anos após 2026 são previsão: percentuais compostos a partir de 2026. Teto: 100% do STF + o aumento anual.
 const pct=(v,d)=>Number.isFinite(+v)&&v!==''&&v!=null?+v/100:d/100;
@@ -483,13 +526,14 @@ const PCT={sintaf:{p:.01,b:'trib'},auditece:{fix:181.82},uffec:{p:.007,b:'venc',
 const AUTO=k=>!!PCT[k]||k==='issec';
 const dval=(k,v,r,s)=>v!=null||!AUTO(k)?(+v||0):k==='issec'?issecV(r,s):PCT[k].fix?PCT[k].fix*fSal(r.y,s):Math.max(PCT[k].min||0,PCT[k].p*r[PCT[k].b]);
 const VERB=[['as','Auxílio-saúde'],['ac','Ajuda de custo pós'],['re','REFIS'],['ou','Outras']];
-const DEF={ano:2026,cl:1,rf:'A',tt:0,lc:0,ch:-1,op:'Sim',pv:'Não',uf:'pad',vi:{},dk:{},em:0,ca:0,pvp:8.5,ip:'Sim',rj:5.2,ri:4.4,ia:3,dep:[],di:0,stf:0,mode:''};
+const DEF={ano:2026,cl:1,rf:'A',tt:0,lc:0,ch:-1,op:'Sim',pv:'Não',uf:'pad',vi:{},dk:{},em:0,ca:0,pvp:8.5,ip:'Sim',rj:5.2,ri:4.4,ia:3,dep:[],di:0,stf:0,mode:'',eb:'parc',ev:'',ep:96,et:'m',ex:'',pg:{}};
 const KEY='remun-sefaz-ce-v1';
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!S.dk||typeof S.dk!=='object')S.dk={};
 if(!Array.isArray(S.dep))S.dep=[];
 if(!S.vi||typeof S.vi!=='object')S.vi={};
+if(!S.pg||typeof S.pg!=='object')S.pg={};delete S.pg.lc;delete S.pg.ch;
 for(const[k]of VERB)if(+S[k]>0&&!(k in S.vi))S.vi[k]=+S[k];
 for(const[k]of VERB)delete S[k];
 if(!['pad','750','375'].includes(String(S.uf)))S.uf='pad';
@@ -504,7 +548,7 @@ const ir=b=>{const L=D.irLim,R=D.irRate;let t=Math.max(0,Math.min(b,L[0]))*R[0];
 
 const groups={cl:[[1,'1'],[2,'2'],[3,'3'],[4,'4']],rf:'ABCDE'.split('').map(x=>[x,x]),
  tt:[[0,'Sem'],[.15,'Esp.'],[.30,'Mest.'],[.45,'Dout.']],lc:[[0,'0%'],[.04,'4%'],[.08,'8%'],[.18,'18%'],[.20,'20%'],[.25,'25%'],[.30,'30%']],
- op:[['Sim','Optei'],['Não','Não optei']],pv:[['Sim','Adere'],['Não','Não adere']],di:[0,1,2,3,4,5].map(n=>[n,String(n)]),ip:[['Sim','Com IPCA'],['Não','Sem IPCA']]};
+ op:[['Sim','Optei'],['Não','Não optei']],pv:[['Sim','Adere'],['Não','Não adere']],di:[0,1,2,3,4,5].map(n=>[n,String(n)]),ip:[['Sim','Com IPCA'],['Não','Sem IPCA']],eb:[['parc','Valor da parcela'],['val','Valor desejado']],et:[['m','Mensal'],['a','Anual']]};
 // Gratificação de localização: Decreto 35.731/2023 (vigência 01/08/2023), base = vencimento 1A
 const LOT={.04:'Aquiraz, Caucaia, Horizonte e Maracanaú (núcleos e células)',
  .08:'Quixadá, Russas, Itapipoca, Sobral, Iguatu e Juazeiro do Norte (núcleos e células); Núcleos de Atendimento do Crato e de Aracati; Posto Fiscal do Pecém',
@@ -516,7 +560,7 @@ $('ia').innerHTML=ISS.ages.slice(1).map((a,i)=>`<option value="${i+1}">${a} anos
 $('nd').innerHTML=[0,1,2,3,4,5].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('');
 $('vk').innerHTML=VERB.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join('');
 $('dk').innerHTML=DESC.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join('');
-$('ch').innerHTML='<option value="-1">Nenhum</option>'+D.chefia.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('ch').innerHTML='<option value="-1">Nenhum</option>'+[0,1,2,4,5,3,6].map(i=>`<option value="${i}">${D.chefia[i][0]}</option>`).join('');
 
 function calc(s){
  const y=+s.ano,f=fSal(y,s),inss=D.inss2026*fator(y,s.ri,4.4),teto=y>2026?D.stf*fator(y,s.stf,0):D.teto2026,idx=(s.cl-1)*5+'ABCDE'.indexOf(s.rf);
@@ -542,24 +586,24 @@ function render(){
  document.body.classList.toggle('prev',r.y>2026);
  for(const k in groups)for(const b of $(k).children)b.setAttribute('aria-pressed',String(b.dataset.v==String(S[k])));
  $('ano').value=S.ano;$('prem').hidden=r.y===2026;
- for(const k of['rj','ri'])if(document.activeElement!==$(k))$(k).value=S[k];
+ for(const k of['rj','ri'])if(document.activeElement!==$(k))$(k).value=fmtBR(S[k],0);
  const br=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
  $('note').textContent=`${r.y} é previsão: teto de ${brl(r.teto)}, ${S.ip==='Não'?'salário sem reajuste (valores de 2026)':`salário com reajuste de ${br(pct(S.rj,5.2))} ao ano (IPCA)`}, IMFC padrão de 375 UFIRCEs, UFIRCE e ISSEC/FASSEC +${br(pct(S.rj,5.2))} ao ano, INSS +${br(pct(S.ri,4.4))} ao ano. IR com a tabela de 2026.`;
- $('ch').value=S.ch;$('opRow').hidden=S.ch<0;
+ chCheio();$('ch').value=S.ch;requestAnimationFrame(chAjusta);$('opRow').hidden=S.ch<0;
  $('uf').innerHTML=`<option value="pad">Padrão do ano (${ufPad(r.y)} UFIRCEs)</option>`+[750,375].map(v=>`<option value="${v}">${v} UFIRCEs</option>`).join('');$('uf').value=S.uf;
  for(const b of $('dk').children)b.setAttribute('aria-pressed',String(b.dataset.v in S.dk));
- $('stfRow').hidden=r.y===2026;if(document.activeElement!==$('stf'))$('stf').value=S.stf;$('stfT').textContent='% ao ano · teto: '+brl(r.teto);
+ $('stfRow').hidden=r.y===2026;if(document.activeElement!==$('stf'))$('stf').value=fmtBR(S.stf,0);$('stfT').textContent='Teto em '+r.y+': '+brl(r.teto);
  $('pvpRow').hidden=S.pv!=='Sim';if(document.activeElement!==$('pvp'))$('pvp').value=S.pvp;
  $('dTot').textContent=r.co>0?'− '+brl(r.co):'';
  $('issecBox').hidden=!('issec' in S.dk);$('ia').value=S.ia;
  for(const b of $('nd').children)b.setAttribute('aria-pressed',String(+b.dataset.v===S.dep.length));
  if(!$('depAges').contains(document.activeElement))$('depAges').innerHTML=S.dep.map((a,i)=>`<label>Dependente ${i+1}<select data-dep="${i}">${ISS.ages.map((t,j)=>`<option value="${j}"${j===a?' selected':''}>${t} anos</option>`).join('')}</select></label>`).join('');
  const ae=document.activeElement&&document.activeElement.dataset.dk;
- if(!ae){$('dvals').innerHTML=DESC.filter(([k])=>k in S.dk).map(([k,t])=>`<label><span class="dl">${k==='issec'?'<span class="lg">ISSEC/FASSEC</span><span class="sm">ISSEC</span>':t}${PCT[k]?(PCT[k].fix?(r.y>2026&&S.ip!=='Não'?' · <span class="lg">previsão</span><span class="sm">prev.</span>':' · valor fixo'):` · ${(PCT[k].p*100).toLocaleString('pt-BR')}%${PCT[k].b==='venc'?' venc.':''}`):k==='issec'?(r.y>2026?' · <span class="lg">previsão</span><span class="sm">prev.</span>':' · tabela 2026'):''}</span><input type="number" step="0.01" min="0" data-dk="${k}" value="${S.dk[k]==null?(AUTO(k)?dval(k,null,r,S).toFixed(2):''):S.dk[k]}" placeholder="0,00"${S.dk[k]==null&&AUTO(k)?' class="auto"':''}></label>`).join('');$('dvals').hidden=!Object.keys(S.dk).length}
+ if(!ae){$('dvals').innerHTML=DESC.filter(([k])=>k in S.dk).map(([k,t])=>`<label><span class="dl">${k==='issec'?'<span class="lg">ISSEC/FASSEC</span><span class="sm">ISSEC</span>':t}${PCT[k]?(PCT[k].fix?(r.y>2026&&S.ip!=='Não'?' · <span class="lg">previsão</span><span class="sm">prev.</span>':' · valor fixo'):` · ${(PCT[k].p*100).toLocaleString('pt-BR')}%${PCT[k].b==='venc'?' venc.':''}`):k==='issec'?(r.y>2026?' · <span class="lg">previsão</span><span class="sm">prev.</span>':' · tabela 2026'):''}</span><span class="rs"><input type="number" step="0.01" min="0" data-dk="${k}" value="${S.dk[k]==null?(AUTO(k)?dval(k,null,r,S).toFixed(2):''):S.dk[k]}" placeholder="0,00"${S.dk[k]==null&&AUTO(k)?' class="auto"':''}></span></label>`).join('');$('dvals').hidden=!Object.keys(S.dk).length}
  for(const b of $('vk').children)b.setAttribute('aria-pressed',String(b.dataset.v in S.vi));
  $('vTot').textContent=r.outras>0?'+ '+brl(r.outras):'';
- if(!(document.activeElement&&document.activeElement.dataset.vk)){$('vvals').innerHTML=VERB.filter(([k])=>k in S.vi).map(([k,t])=>`<label>${t}<input type="number" step="0.01" min="0" data-vk="${k}" value="${S.vi[k]||''}" placeholder="0,00"></label>`).join('');$('vvals').hidden=!Object.keys(S.vi).length}
- for(const k of['em','ca'])if(document.activeElement!==$(k))$(k).value=S[k];
+ if(!(document.activeElement&&document.activeElement.dataset.vk)){$('vvals').innerHTML=VERB.filter(([k])=>k in S.vi).map(([k,t])=>`<label>${t}<span class="rs"><input type="number" step="0.01" min="0" data-vk="${k}" value="${S.vi[k]||''}" placeholder="0,00"></span></label>`).join('');$('vvals').hidden=!Object.keys(S.vi).length}
+ for(const k of['em','ca','ev','ex'])if(document.activeElement!==$(k))$(k).value=k==='em'||k==='ca'?(+S[k]?fmtBR(S[k],2):''):fmtBR(S[k],NMd[k]);if(document.activeElement!==$('ep'))$('ep').value=S.ep;
 
  $('heroTag').hidden=r.y===2026;$('heroTag').textContent='previsão '+r.y+(S.ip==='Não'?' · sem IPCA':'');
  anima(r.liq);$('cxLiq').textContent=brl(r.liq);$('bxLab').textContent=$('cxLab').textContent='Líquido mensal · '+r.y;$('lcT').textContent=LOT[S.lc];
@@ -599,9 +643,52 @@ function render(){
  const ring=(t,tot,used)=>{const p=tot>0?Math.min(1,used/tot):0,C=2*Math.PI*60;
   return`<div class="ring"><svg viewBox="0 0 150 150" role="img" aria-label="${t}: ${pc(p)} usado"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(${p>.9?'--orange':'--green'})" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">${pc(p)}</text><text x="75" y="94" text-anchor="middle" font-size="13" fill="var(--mute)">usado</text></svg>
   <small>${t}</small><span class="num">${brl(tot-used)}</span><small>livres de ${brl(tot)}</small></div>`};
+ $('mxE').innerHTML='Máximo <span class="nw">'+brl(Math.max(0,m40))+'</span>';$('mxC').innerHTML='Máximo <span class="nw">'+brl(Math.max(0,m5))+'</span>';
  $('rings').innerHTML=ring('40% · empréstimos',m40,em)+ring('5% · cartão',m5,ca);
+ emp();prog(r);
  fit();save();
 }
+// Progressão: o "depois" parte do Simulador; cada campo só fica independente quando a pessoa o muda aqui (S.pg).
+const PGK={pcl:'cl',prf:'rf',ptt:'tt'};
+const proxPasso=s=>{const i='ABCDE'.indexOf(s.rf);return i<4?{cl:s.cl,rf:'ABCDE'[i+1]}:s.cl<4?{cl:s.cl+1,rf:'A'}:{cl:4,rf:'E'}};
+const depois=()=>{const px=proxPasso(S),pg=S.pg,anoP=D.anos.includes(+S.ano+1)?+S.ano+1:+S.ano;
+ return{ano:pg.ano!=null&&D.anos.includes(+pg.ano)?+pg.ano:anoP,cl:pg.cl!=null?pg.cl:px.cl,rf:pg.rf!=null?pg.rf:px.rf,tt:pg.tt!=null?pg.tt:S.tt}};
+const TTN={0:'Sem titulação',.15:'Especialização',.3:'Mestrado',.45:'Doutorado'};
+const sit=x=>`Classe ${x.cl} · Referência ${x.rf} · ${TTN[x.tt]} · ${x.ano}`;
+function prog(r){
+ const d=depois(),q=calc({...S,...d}),o=r;
+ $('pHoje').textContent=sit(S);
+ if(document.activeElement!==$('pano'))$('pano').value=d.ano;
+ for(const id in PGK)for(const b of $(id).children){b.setAttribute('aria-pressed',String(b.dataset.v==String(d[PGK[id]])));b.classList.toggle('ant',b.dataset.v==String(S[PGK[id]]))}
+
+$('pReset').hidden=!Object.keys(S.pg).length;
+ $('pprem').hidden=q.y===2026||r.y>2026;for(const [id,k] of [['prj','rj'],['pri','ri'],['pstf','stf']])if(document.activeElement!==$(id))$(id).value=fmtBR(S[k],0);for(const b of $('pip').children)b.setAttribute('aria-pressed',String(b.dataset.v===S.ip));$('pstfT').textContent='Teto em '+q.y+': '+brl(q.teto);
+ $('pTit').textContent=o.y===q.y?`Hoje x depois · ${q.y}`:`${o.y} x ${q.y}`;
+ const it=(l,b,a,cost)=>{const df=a-b,pc=b?df/b*100:0,bom=(df>=0)!==!!cost;return`<div><small>${l}</small><span class="num">${brl(a)}</span><span class="rw"><span class="of">hoje: ${brl(b)}</span><b class="${Math.abs(df)<.005?'':bom?'up':'cost'}">${df>=0?'+':'−'} ${brl(Math.abs(df))} (${df>=0?'+':'−'}${Math.abs(pc).toLocaleString('pt-BR',{maximumFractionDigits:1})}%)</b></span></div>`};
+ const tt=(l,b,a,c)=>it(l,b,a,c).replace('<div>','<div class="tot">'),sec=t=>`<h3 class="ph">${t}</h3>`;
+ $('pCmp').innerHTML=sec('Remuneração mensal')+it('Vencimento',o.venc,q.venc)+it('Titulação',o.tit,q.tit)+(o.imfc!==q.imfc?it('IMFC',o.imfc,q.imfc):'')+it('Bruto',o.bruto,q.bruto)+(o.abate>.004||q.abate>.004?it('Abate-teto',o.abate,q.abate,1):'')+it('Previdência',o.prev+o.pvc,q.prev+q.pvc,1)+it('Imposto de renda',o.irm,q.irm,1)+tt('Líquido mensal',o.liq,q.liq)
+  +sec('Margem consignável')+it('Empréstimos (40%)',o.base*.4,q.base*.4)+it('Cartão benefício (5%)',o.base*.05,q.base*.05)+tt('Margem total',o.base*.45,q.base*.45)
+  +sec('13º e férias')+it('13º · 1ª parcela',o.p1,q.p1)+it('13º · 2ª parcela',o.p2,q.p2)+it('1/3 de férias',o.liqF,q.liqF)+tt('Total líquido',o.liq13+o.liqF,q.liq13+q.liqF)
+  +sec('No ano')+tt('Líquido no ano',o.anoLiq,q.anoLiq);
+ if(o.y!==q.y){const m=calc({...S,...d,ano:S.ano}),sg=v=>(v>=0?'+ ':'− ')+brl(Math.abs(v));
+  const l2=(t,v)=>`<div class="ln"><span>${t}</span><span class="num">${sg(v)}</span></div>`;
+  $('pDiv').innerHTML=`<h3 class="ph">De onde vem a diferença no líquido</h3>`+l2('Progressão <small class="nw">(classe, referência e titulação)</small>',m.liq-o.liq)+l2('Mudança de ano <small class="nw">(reajuste, IMFC e tabelas)</small>',q.liq-m.liq)}
+ else $('pDiv').innerHTML='';
+}
+// Empréstimo consignado: tabela Price com IOF financiado (Decreto 6.306/2007, art. 7º: 0,0082% ao dia sobre o principal de cada parcela, até 365 dias, + 0,38%).
+function emp(){
+ const n=Math.round(+S.ep||0),tx=(+S.ex||0)/100,i=S.et==='a'?Math.pow(1+tx,1/12)-1:tx,v=+S.ev||0;
+ $('lEv').textContent=S.eb==='val'?'Valor que você quer receber':'Valor da parcela';
+ const eq=S.et==='a'?i*100:(Math.pow(1+tx,12)-1)*100,f2=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ $('exEq').textContent=tx>0?(S.et==='a'?`Equivale a ${f2(eq)}% ao mês.`:`Equivale a ${f2(eq)}% ao ano.`):'';
+ if(!(n>=1&&v>0&&tx>=0&&S.ex!=='')){$('extE').innerHTML='<p class="hint">Preencha o valor, o número de parcelas e a taxa.</p>';return}
+ const fa=i>0?(1-Math.pow(1+i,-n))/i:n; // parcela = financiado / fa
+ let c=.0038;for(let k=1;k<=n;k++)c+=(i>0?1/Math.pow(1+i,n-k+1):1/n)/fa*.000082*Math.min(30*k,365); // IOF por real financiado
+ let F,P,L;if(S.eb==='val'){L=v;F=L/(1-c);P=F/fa}else{P=v;F=P*fa;L=F*(1-c)}
+ const iof=F-L,tot=P*n;
+ let a=0,b=1;const pv=r=>r>0?P*(1-Math.pow(1+r,-n))/r:P*n;while(pv(b)>L)b*=2;for(let g=0;g<100;g++){const m=(a+b)/2;pv(m)>L?a=m:b=m} // CET: taxa que iguala valor recebido e parcelas
+ const cet=(a+b)/2,pp=x=>(x*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+ $('extE').innerHTML=[ln(`Parcela · ${n}x`,P,'t'),ln('Valor na sua conta',L),ln('IOF',iof,'d'),ln('Total do empréstimo',F),ln('Juros',tot-F,'d'),ln('Total pago',tot,'fin')].join('')+`<p class="hint">Custo efetivo total (CET): ${pp(cet)} ao mês, ${pp(Math.pow(1+cet,12)-1)} ao ano.</p>`}
 // encolhe valores que não cabem na largura do card (cada celular tem uma largura)
 function fit(){const over=e=>{if(e.clientWidth&&e.scrollWidth>e.clientWidth+.5)return true;const p=e.parentElement,ps=getComputedStyle(p),pr=p.getBoundingClientRect(),r=e.getBoundingClientRect();return r.right>pr.right-parseFloat(ps.paddingRight)+.5||r.left<pr.left+parseFloat(ps.paddingLeft)-.5};
  for(const e of document.querySelectorAll('.num')){if(e.closest('svg')||!e.offsetParent)continue;e.style.fontSize='';let n=parseFloat(getComputedStyle(e).fontSize),g=0;while(over(e)&&n>10&&g++<30){n-=1;e.style.fontSize=n+'px'}}}
@@ -611,11 +698,35 @@ addEventListener('resize',()=>requestAnimationFrame(fit));addEventListener('hash
 for(const k in groups)$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S[k]=isNaN(+v)?v:+v;render()});
 $('ano').innerHTML=D.anos.map(a=>`<option value="${a}">${a}</option>`).join('');
 $('ano').addEventListener('change',e=>{S.ano=+e.target.value;render()});
-for(const k of['rj','ri'])$(k).addEventListener('input',e=>{S[k]=e.target.value===''?'':+e.target.value;render()});
+// ao trocar mensal/anual, converte a taxa digitada para a equivalente
+$('et').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.et||S.ex===''||isNaN(+S.ex))return;const t=+S.ex/100;S.ex=+((b.dataset.v==='a'?Math.pow(1+t,12)-1:Math.pow(1+t,1/12)-1)*100).toFixed(2)},true);
+// campos em formato brasileiro: vírgula nos decimais, ponto nos milhares
+const lerBR=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t==='')return '';if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/\.\d{3}(\.|$)/.test(t))t=t.replace(/\./g,'');const v=parseFloat(t);return isNaN(v)?'':v};
+const fmtBR=(v,d)=>v===''||v==null||isNaN(+v)?'':(+v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:2});
+const NMd={em:2,ca:2,ev:2,ex:0};
+const digita=e=>{const el=e.target;if((e.inputType!=='insertText'||(e.data||'').length>1)&&!/^delete/.test(e.inputType||'')){const v=lerBR(el.value);el.value=v===''?'':fmtBR(v,0);return}if(e.data==='.'&&!el.value.replace(/\.(?=[^.]*$)/,'').includes(',')){const q=el.selectionStart;el.value=el.value.slice(0,q-1)+','+el.value.slice(q);el.setSelectionRange(q,q)}const c=el.selectionStart,antes=el.value.slice(0,c).replace(/[^\d,]/g,'').length;let t=el.value.replace(/[^\d,]/g,'');const i=t.indexOf(',');let a=i<0?t:t.slice(0,i),b=i<0?'':','+t.slice(i+1).replace(/,/g,'').slice(0,2);a=a.replace(/^0+(?=\d)/,'');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,'.');el.value=a+b;let n=0,p=0;while(p<el.value.length&&n<antes){if(/[\d,]/.test(el.value[p]))n++;p++}el.setSelectionRange(p,p)};
+for(const id in PGK){const k=PGK[id];$(id).innerHTML=groups[k].map(([v,t])=>`<button type="button" data-v="${v}"${k==='lc'?` title="${LOT[v]}"`:''}>${t}</button>`).join('');
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.pg[k]=isNaN(+v)?v:+v;render()})}
+$('pano').innerHTML=D.anos.map(a=>`<option value="${a}">${a}</option>`).join('');
+$('pano').addEventListener('change',e=>{S.pg.ano=+e.target.value;render()});
+$('pReset').addEventListener('click',()=>{S.pg={};render()});
+for(const k of['em','ca','ev','ex']){const el=$(k);el.addEventListener('input',e=>{digita(e);const v=lerBR(el.value);S[k]=k==='em'||k==='ca'?(v===''?0:v):v;render()});el.addEventListener('blur',()=>{el.value=fmtBR(S[k],NMd[k])})}
+$('ep').addEventListener('input',e=>{S.ep=e.target.value===''?'':+e.target.value;render()});
 $('ch').addEventListener('change',e=>{S.ch=+e.target.value;render()});
+// Menu fechado: corta o nome do cargo com "…" conforme a largura do campo; aberto, mostra o nome inteiro.
+function chCheio(id='ch'){if(typeof id!=='string')id='ch';for(const o of $(id).options)if(o.dataset.n)o.text=o.dataset.n}
+function chAjusta(id='ch'){if(typeof id!=='string')id='ch';const s=$(id);chCheio(id);const o=s.options[s.selectedIndex];if(!o||!s.clientWidth)return;
+ const cs=getComputedStyle(s),c=(chAjusta.c||(chAjusta.c=document.createElement('canvas').getContext('2d')));c.font=cs.font;
+ const w=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,t=o.text;if(c.measureText(t).width<=w)return;
+ let n=t.length;while(n>1&&c.measureText(t.slice(0,n).trimEnd()+'…').width>w)n--;o.dataset.n=t;o.text=t.slice(0,n).trimEnd()+'…'}
+for(const id of['ch']){['mousedown','touchstart','focus','keydown'].forEach(ev=>$(id).addEventListener(ev,()=>chCheio(id),{passive:true}));['change','blur'].forEach(ev=>$(id).addEventListener(ev,()=>chAjusta(id)))}
+addEventListener('resize',()=>chAjusta('ch'));
 $('uf').addEventListener('change',e=>{S.uf=e.target.value;render()});
 $('dk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;if(k in S.dk)delete S.dk[k];else S.dk[k]=AUTO(k)?null:0;render();if(AUTO(k))return;const i=document.querySelector(`[data-dk="${k}"]`);i&&i.focus()});
-$('stf').addEventListener('input',e=>{S.stf=e.target.value===''?'':+e.target.value;render()});
+// percentuais de previsão em formato brasileiro (os da Progressão são os mesmos do Simulador)
+for(const [id,k] of [['rj','rj'],['ri','ri'],['stf','stf'],['prj','rj'],['pri','ri'],['pstf','stf']]){const el=$(id);el.addEventListener('input',e=>{digita(e);S[k]=lerBR(el.value);render()});el.addEventListener('blur',()=>{el.value=fmtBR(S[k],0)})}
+$('pip').innerHTML=groups.ip.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('');
+$('pip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ip=b.dataset.v;render()});
 $('pvp').addEventListener('input',e=>{S.pvp=e.target.value===''?0:+e.target.value;render()});
 $('ia').addEventListener('change',e=>{S.ia=+e.target.value;render()});
 $('nd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.v;S.dep=S.dep.slice(0,n);while(S.dep.length<n)S.dep.push(0);render()});
@@ -623,7 +734,6 @@ $('depAges').addEventListener('change',e=>{const i=e.target.dataset.dep;if(i!=nu
 $('dvals').addEventListener('input',e=>{const k=e.target.dataset.dk;if(k){S.dk[k]=e.target.value===''?(AUTO(k)?null:0):+e.target.value;e.target.classList.remove('auto');render()}});
 $('vk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;if(k in S.vi)delete S.vi[k];else S.vi[k]=0;render();const i=document.querySelector(`[data-vk="${k}"]`);i&&i.focus()});
 $('vvals').addEventListener('input',e=>{const k=e.target.dataset.vk;if(k){S.vi[k]=e.target.value===''?0:+e.target.value;render()}});
-for(const k of['em','ca'])$(k).addEventListener('input',e=>{S[k]=e.target.value===''?0:+e.target.value;render()});
 
 const sun='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>';
 const moon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
@@ -631,16 +741,19 @@ const isDark=()=>{if(S.mode)return S.mode==='dark';const cs=getComputedStyle(doc
 const applyMode=()=>{const b=document.body;if(S.mode){b.dataset.mode=S.mode;b.style.setProperty('color-scheme',S.mode,'important')}else{delete b.dataset.mode;b.style.removeProperty('color-scheme')}$('mode').innerHTML=isDark()?sun:moon};
 $('mode').addEventListener('click',()=>{S.mode=isDark()?'light':'dark';applyMode();save()});
 
-const route=()=>{const h=location.hash,v=h==='#margem'?'Mar':h==='#ferias'?'Fer':'Sim';
- for(const k of['Sim','Fer','Mar']){$('v'+k).hidden=k!==v;$('tab'+k).toggleAttribute('aria-current',k===v)}};
+const route=()=>{const h=location.hash,v=h==='#progressao'?'Pro':h==='#margem'?'Mar':h==='#ferias'?'Fer':'Sim';
+ for(const k of['Sim','Fer','Mar','Pro']){$('v'+k).hidden=k!==v;$('tab'+k).toggleAttribute('aria-current',k===v)}};
 addEventListener('hashchange',route);
+// teclado aberto = campo de número em foco E a área visível encolheu; se o teclado fecha sem tirar o foco (botão voltar do Android), o menu volta
+const kb=()=>{const f=document.activeElement,vv=window.visualViewport,ab=f&&f.matches&&f.matches('input[type=number],input.nm')&&(!vv||innerHeight-vv.height>120||screen.height-vv.height>screen.height*.3);document.body.classList.toggle('kb',!!ab)};
+addEventListener('focusin',kb);addEventListener('focusout',()=>setTimeout(kb,0));window.visualViewport&&visualViewport.addEventListener('resize',kb);
 // Inscrições abertas até 19/12/2026: depois disso o link some. Para reabrir, mude a data.
 if(new Date()>=new Date('2026-12-20T00:00:00-03:00'))$('ajuda').hidden=true;
 
 // layout: nome da tela no topo; nas outras telas, faixa com o líquido do cargo simulado;
 // no celular, barra com o líquido enquanto o número do painel e o fim das contas estão fora da tela
 const vis={hLiq:true,fimExt:true},barra=()=>{$('fixo').hidden=$('vSim').hidden||vis.hLiq||vis.fimExt};
-const tela=()=>{const v=!$('vMar').hidden?'Mar':!$('vFer').hidden?'Fer':'Sim';$('titulo').textContent=$('tab'+v).textContent;$('tab'+v).setAttribute('aria-current','page');$('ctx').hidden=v==='Sim';barra()};
+const tela=()=>{const v=!$('vPro').hidden?'Pro':!$('vMar').hidden?'Mar':!$('vFer').hidden?'Fer':'Sim';$('titulo').textContent=$('tab'+v).textContent;$('tab'+v).setAttribute('aria-current','page');$('ctx').hidden=v==='Sim';barra()};
 // o líquido "conta" até o novo valor quando uma opção muda (não na primeira carga nem com movimento reduzido)
 let liqAnt=null,liqRaf=0;
 const pinta=v=>{const t=brl(v),i=t.lastIndexOf(',');$('hLiq').innerHTML=t.slice(0,i)+'<small>'+t.slice(i)+'</small>';$('bxLiq').textContent=t};
