@@ -132,6 +132,7 @@ main{padding:16px var(--pad) 8px}
 .grp>h3+.f{margin-top:0}
 .f>label,.f>span{font-size:13px;font-weight:600;line-height:1.3;color:var(--ink-2)}
 @container (min-width:480px){.f{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px}.f>label,.f>span{font-size:15px;font-weight:500}.f.top{align-items:start}.f.top>span{padding-top:12px}}
+.f>.dv,.f>.dv~.hint{grid-column:1/-1}
 .opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:3px;border:1px solid var(--line);border-radius:14px;background:var(--sunk)}
 .opts button{min-height:var(--tap);padding:0 4px;border:0;border-radius:11px;background:none;color:var(--ink-2);font-weight:500;white-space:nowrap}
 .opts button:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
@@ -281,15 +282,16 @@ details[open]{padding-bottom:16px}
  .kpis{grid-column:1/-1}
  .kpi{padding:16px 44px 16px 26px}
  .res{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
- .cmp{order:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:start;gap:8px 24px;padding:18px 24px}
- .cmp>h2{grid-column:1/-1;margin:0}
- .cmp>div{display:block;padding:0;border:0}
- .cmp div small{display:block;font-size:13px}
- .cmp>div .num{display:block;text-align:left;font-family:var(--display);font-size:18px}
- .cmp .rw,.cmp .of{display:block}
+ .cmp:not(.pro){order:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:start;gap:8px 24px;padding:18px 24px}
+ .cmp:not(.pro)>h2{grid-column:1/-1;margin:0}
+ .cmp:not(.pro)>div{display:block;padding:0;border:0}
+ .cmp:not(.pro) div small{display:block;font-size:13px}
+ .cmp:not(.pro)>div .num{display:block;text-align:left;font-family:var(--display);font-size:18px}
+ .cmp:not(.pro) .rw,.cmp:not(.pro) .of{display:block}
  .fixo{display:none}
 }
-@media(min-width:1320px){.cmp{grid-template-columns:230px repeat(auto-fit,minmax(150px,1fr));align-items:center}.cmp>h2{grid-column:auto}}
+@media(min-width:1320px){.cmp:not(.pro){grid-template-columns:230px repeat(auto-fit,minmax(150px,1fr));align-items:center}.cmp:not(.pro)>h2{grid-column:auto}}
+@media(min-width:1024px) and (max-width:1279px){#vMar,#vPro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){:root{--tap:38px}}
 /* teclado aberto no celular: menu e barra saem da frente do campo */
 @media(max-width:1023px) and (pointer:coarse){body.kb nav,body.kb .fixo{display:none}}
@@ -313,13 +315,13 @@ details[open]{padding-bottom:16px}
    <p class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus valores ficam salvos só neste navegador.</p>
    <details class="vers"><summary>Registro de versões</summary>
    <ul>
-    <li><b>v1.4 · 21/12/2026</b> Nova aba Progressão, simulador de empréstimo consignado, ajuste nos nomes dos cargos de gestão e melhorias de design.</li>
+    <li><b>v1.4 · 23/12/2026</b> Nova aba Progressão, simulador de empréstimo consignado, ajuste nos nomes dos cargos de gestão e melhorias de design.</li>
     <li><b>v1.3 · 18/12/2026</b> Lotações da interiorização corrigidas (Decreto nº 35.731/2023) e novo visual.</li>
     <li><b>v1.2 · 16/12/2026</b> Anos até 2035 e IPCA opcional.</li>
     <li><b>v1.1</b> Primeira versão publicada.</li>
    </ul>
   </details>
-   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 21/12/2026</span></p>
+   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 23/12/2026</span></p>
    <p class="ajuda" id="ajuda"><a href="https://docs.google.com/forms/d/e/1FAIpQLSco4M7hChRdE3yp2JgvBRU7qmI0ZxHu25mHjYXCx2PsS5PRRQ/viewform" target="_blank" rel="noopener">Quero ajudar no desenvolvimento</a></p>
   </div>
  </aside>
@@ -677,13 +679,13 @@ $('pReset').hidden=!Object.keys(S.pg).length;
 }
 // Empréstimo consignado: tabela Price com IOF financiado (Decreto 6.306/2007, art. 7º: 0,0082% ao dia sobre o principal de cada parcela, até 365 dias, + 0,38%).
 function emp(){
- const n=Math.round(+S.ep||0),tx=(+S.ex||0)/100,i=S.et==='a'?Math.pow(1+tx,1/12)-1:tx,v=+S.ev||0;
+ const n=Math.min(120,Math.round(+S.ep||0)),tx=(+S.ex||0)/100,i=S.et==='a'?Math.pow(1+tx,1/12)-1:tx,v=+S.ev||0;
  $('lEv').textContent=S.eb==='val'?'Valor que você quer receber':'Valor da parcela';
  const eq=S.et==='a'?i*100:(Math.pow(1+tx,12)-1)*100,f2=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
  $('exEq').textContent=tx>0?(S.et==='a'?`Equivale a ${f2(eq)}% ao mês.`:`Equivale a ${f2(eq)}% ao ano.`):'';
  if(!(n>=1&&v>0&&tx>=0&&S.ex!=='')){$('extE').innerHTML='<p class="hint">Preencha o valor, o número de parcelas e a taxa.</p>';return}
  const fa=i>0?(1-Math.pow(1+i,-n))/i:n; // parcela = financiado / fa
- let c=.0038;for(let k=1;k<=n;k++)c+=(i>0?1/Math.pow(1+i,n-k+1):1/n)/fa*.000082*Math.min(30*k,365); // IOF por real financiado
+ let c=.0038;for(let k=1;k<=n;k++)c+=1/Math.pow(1+i,n-k+1)/fa*.000082*Math.min(30*k,365); // IOF por real financiado
  let F,P,L;if(S.eb==='val'){L=v;F=L/(1-c);P=F/fa}else{P=v;F=P*fa;L=F*(1-c)}
  const iof=F-L,tot=P*n;
  let a=0,b=1;const pv=r=>r>0?P*(1-Math.pow(1+r,-n))/r:P*n;while(pv(b)>L)b*=2;for(let g=0;g<100;g++){const m=(a+b)/2;pv(m)>L?a=m:b=m} // CET: taxa que iguala valor recebido e parcelas
@@ -703,15 +705,17 @@ $('et').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
 // campos em formato brasileiro: vírgula nos decimais, ponto nos milhares
 const lerBR=t=>{t=String(t).replace(/[^\d.,]/g,'');if(t==='')return '';if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/\.\d{3}(\.|$)/.test(t))t=t.replace(/\./g,'');const v=parseFloat(t);return isNaN(v)?'':v};
 const fmtBR=(v,d)=>v===''||v==null||isNaN(+v)?'':(+v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:2});
+const cola=e=>{e.preventDefault();const v=lerBR(e.clipboardData.getData('text')),el=e.target;if(v==='')return;el.setRangeText(String(v).replace('.',','),el.selectionStart,el.selectionEnd,'end');el.dispatchEvent(new Event('input',{bubbles:true}))};
+for(const el of document.querySelectorAll('input.nm'))el.addEventListener('paste',cola);
 const NMd={em:2,ca:2,ev:2,ex:0};
-const digita=e=>{const el=e.target;if((e.inputType!=='insertText'||(e.data||'').length>1)&&!/^delete/.test(e.inputType||'')){const v=lerBR(el.value);el.value=v===''?'':fmtBR(v,0);return}if(e.data==='.'&&!el.value.replace(/\.(?=[^.]*$)/,'').includes(',')){const q=el.selectionStart;el.value=el.value.slice(0,q-1)+','+el.value.slice(q);el.setSelectionRange(q,q)}const c=el.selectionStart,antes=el.value.slice(0,c).replace(/[^\d,]/g,'').length;let t=el.value.replace(/[^\d,]/g,'');const i=t.indexOf(',');let a=i<0?t:t.slice(0,i),b=i<0?'':','+t.slice(i+1).replace(/,/g,'').slice(0,2);a=a.replace(/^0+(?=\d)/,'');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,'.');el.value=a+b;let n=0,p=0;while(p<el.value.length&&n<antes){if(/[\d,]/.test(el.value[p]))n++;p++}el.setSelectionRange(p,p)};
+const digita=e=>{const el=e.target;if(/\.$/.test(e.data||'')&&!el.value.replace(/\.(?=[^.]*$)/,'').includes(',')){const q=el.selectionStart;el.value=el.value.slice(0,q-1)+','+el.value.slice(q);el.setSelectionRange(q,q)}const c=el.selectionStart,antes=el.value.slice(0,c).replace(/[^\d,]/g,'').length;let t=el.value.replace(/[^\d,]/g,'');const i=t.indexOf(',');let a=i<0?t:t.slice(0,i),b=i<0?'':','+t.slice(i+1).replace(/,/g,'').slice(0,2);a=a.replace(/^0+(?=\d)/,'');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,'.');el.value=a+b;let n=0,p=0;while(p<el.value.length&&n<antes){if(/[\d,]/.test(el.value[p]))n++;p++}el.setSelectionRange(p,p)};
 for(const id in PGK){const k=PGK[id];$(id).innerHTML=groups[k].map(([v,t])=>`<button type="button" data-v="${v}"${k==='lc'?` title="${LOT[v]}"`:''}>${t}</button>`).join('');
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.pg[k]=isNaN(+v)?v:+v;render()})}
 $('pano').innerHTML=D.anos.map(a=>`<option value="${a}">${a}</option>`).join('');
 $('pano').addEventListener('change',e=>{S.pg.ano=+e.target.value;render()});
 $('pReset').addEventListener('click',()=>{S.pg={};render()});
 for(const k of['em','ca','ev','ex']){const el=$(k);el.addEventListener('input',e=>{digita(e);const v=lerBR(el.value);S[k]=k==='em'||k==='ca'?(v===''?0:v):v;render()});el.addEventListener('blur',()=>{el.value=fmtBR(S[k],NMd[k])})}
-$('ep').addEventListener('input',e=>{S.ep=e.target.value===''?'':+e.target.value;render()});
+$('ep').addEventListener('input',e=>{S.ep=e.target.value===''?'':Math.min(120,+e.target.value);if(+e.target.value>120)e.target.value=120;render()});
 $('ch').addEventListener('change',e=>{S.ch=+e.target.value;render()});
 // Menu fechado: corta o nome do cargo com "…" conforme a largura do campo; aberto, mostra o nome inteiro.
 function chCheio(id='ch'){if(typeof id!=='string')id='ch';for(const o of $(id).options)if(o.dataset.n)o.text=o.dataset.n}
