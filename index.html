@@ -315,13 +315,14 @@ details[open]{padding-bottom:16px}
    <p class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seus valores ficam salvos só neste navegador.</p>
    <details class="vers"><summary>Registro de versões</summary>
    <ul>
+    <li><b>v1.5 · 28/12/2026</b> 1/3 de férias calculado sobre o salário cheio, sem o corte do teto.</li>
     <li><b>v1.4 · 23/12/2026</b> Nova aba Progressão, simulador de empréstimo consignado, ajuste nos nomes dos cargos de gestão e melhorias de design.</li>
     <li><b>v1.3 · 18/12/2026</b> Lotações da interiorização corrigidas (Decreto nº 35.731/2023) e novo visual.</li>
     <li><b>v1.2 · 16/12/2026</b> Anos até 2035 e IPCA opcional.</li>
     <li><b>v1.1</b> Primeira versão publicada.</li>
    </ul>
   </details>
-   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 23/12/2026</span></p>
+   <p class="credit">Criado por <b>Diego Maia</b> · Auditor-Fiscal da Fazenda Estadual · <span class="nw">Última atualização: 28/12/2026</span></p>
    <p class="ajuda" id="ajuda"><a href="https://docs.google.com/forms/d/e/1FAIpQLSco4M7hChRdE3yp2JgvBRU7qmI0ZxHu25mHjYXCx2PsS5PRRQ/viewform" target="_blank" rel="noopener">Quero ajudar no desenvolvimento</a></p>
   </div>
  </aside>
@@ -576,7 +577,7 @@ function calc(s){
  const dIR=(+s.di||0)*D.irDep,irBase=trib-prev-pvc-dIR,irm=ir(irBase),co=Object.entries(s.dk||{}).reduce((a,[k,v])=>a+dval(k,v,{suj,trib,venc,y},s),0);
  const liq=bruto-abate-prev-pvc-irm-co;
  const p13=Math.min(trib,inss)*.14+pvc,ir13=ir(trib-p13-dIR),liq13=trib-p13-ir13;
- const ter=trib/3,irF=ir(irBase+ter)-irm,liqF=ter-irF;
+ const ter=suj/3,irF=ir(irBase+ter)-irm,liqF=ter-irF;
  const base=trib-prev-pvc-irm-co;
  return{y,teto,trib,venc,risco,adf,pdf,loc,tit,rep,suj,adic,ufq,imfc,outras,bruto,abate,prev,pvc,irm,co,liq,p13,ir13,liq13,ter,irF,liqF,base,ch,
   p1:trib/2,p2:liq13-trib/2,anoLiq:12*liq+liq13+liqF};
@@ -626,7 +627,7 @@ function render(){
  $('t13').textContent='13º salário · '+r.y;
  $('p1').textContent=brl(r.p1);$('p2').textContent=brl(r.p2);
  $('ext13').innerHTML=[ln('Bruto (até o teto)',r.suj>r.teto?r.teto:r.suj),ln('Previdência',r.p13,'d'),ln('IR exclusivo na fonte',r.ir13,'d'),ln('Líquido total',r.liq13,'t')].join('');
- $('extF').innerHTML=[ln('1/3 bruto (até o teto)',r.ter),ln('IR somado ao mês',r.irF,'d'),ln('Líquido',r.liqF,'t')].join('');
+ $('extF').innerHTML=[ln('1/3 bruto',r.ter),ln('IR somado ao mês',r.irF,'d'),ln('Líquido',r.liqF,'t')].join('');
  $('anoLiq').textContent=brl(r.anoLiq);
  $('tF').textContent='1/3 de férias · '+r.y;$('tA').textContent='Resumo do ano · '+r.y;$('fLiq').textContent=brl(r.liqF);
  $('extA').innerHTML=[ln('12 meses de líquido',12*r.liq),ln('13º líquido',r.liq13),ln('1/3 de férias líquido',r.liqF)].join('');
